@@ -21,3 +21,5 @@ Coleção de visualizações de Diogo Mascarenhas. Cada demonstração tem um en
 O painel Queizy mostra agregados exportados da base de teste. As páginas que representam um aplicativo, backend ou terminal identificam a simulação. O Post-it e o guia de xadrez carregam as próprias interfaces. O estudo do Palco usa uma captura com dados fictícios.
 
 Para abrir a coleção localmente, execute `python -m http.server 8080 --bind 127.0.0.1` nesta pasta e acesse `http://localhost:8080/`.
+
+[Gravação do Umbrael no Android 15](https://broken157.github.io/demonstracoes-projetos/umbrael/#gravacao).
