@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Postit.css">
+    <title>Post-it App</title>
+</head>
+<body>
+    <div class="background-text">Post-it</div>
+    <div class="container">
+        <h1 class="app-title">Post-it</h1>
+        <div class="button-container">
+            <textarea id="postItText" aria-label="Texto da nota" placeholder="Escreva aqui..." rows="2" maxlength="155"></textarea>
+            <button id="newPostIt">Criar Post-it</button>
+            <button id="deleteAllPostIts" aria-label="Excluir todas as notas">🗑️ </button>
+            <button id="instructions" aria-label="Instruções">❔</button>
+        </div>
+        <div class="backup-controls">
+            <button type="button" id="exportNotes">Exportar notas</button>
+            <a id="downloadNotes" download="postit-notas.json" hidden>Baixar backup</a>
+            <label class="import-label" for="importNotes">Importar notas</label>
+            <input type="file" id="importNotes" accept=".json,application/json">
+        </div>
+        <p id="backupStatus" role="status"></p>
+        <div class="counter" id="postItCounter" aria-live="polite">
+            Total: <span id="totalCount">0</span> | Ativos: <span id="activeCount">0</span> | Minimizados: <span id="minimizedCount">0</span>
+        </div>
+        <p id="storageStatus" role="status" hidden></p>
+        <div id="postItContainer"></div>
+        <div id="minimizedContainer"></div>
+        <dialog id="myModal" class="modal" aria-label="Aviso do Post-it">
+            <div class="modal-content">
+                <button type="button" class="close" id="closeModal" aria-label="Fechar">&times;</button>
+                <div id="modalText"></div>
+            </div>
+        </dialog>
+    </div>
+    <script src="Postit.js"></script>
+</body>
+</html>

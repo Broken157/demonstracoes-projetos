@@ -1,0 +1,14 @@
+{
+  "fatos": [
+    {
+      "id": "F01",
+      "acontecimento": "O sino da estação toca pela primeira vez",
+      "momento": "Dia 2, 06:00"
+    },
+    {
+      "id": "F02",
+      "acontecimento": "Nara reabre a passagem norte",
+      "momento": "Dia 2, 09:00"
+    }
+  ]
+}

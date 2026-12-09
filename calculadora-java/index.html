@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora Java · Demonstrações</title>
+<meta name="description" content="Experimente precisão inteira, divisão por zero, limites e reutilização do último resultado.">
+<link rel="stylesheet" href="../site.css">
+<script src="../dados.js" defer></script><script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
+<main class="wrap" id="conteudo">
+<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Calculadora Java</span></nav>
+<section class="intro"><h1>Calculadora Java</h1><p>Experimente precisão inteira, divisão por zero, limites e reutilização do último resultado.</p></section>
+<div class="workbench" data-demo="calculadora-java"><section class="panel"><h2>Operação</h2><form id="calculator"><label>Primeiro valor<input name="a" placeholder="Inteiro ou ultimo" value="6" required></label><label>Operação<select name="op"><option value="+">Somar</option><option value="-">Subtrair</option><option value="*">Multiplicar</option><option value="/">Dividir</option><option value="!">Fatorial</option><option value="soma">Somar intervalo</option></select></label><label id="second-value">Segundo valor<input name="b" placeholder="Inteiro ou ultimo" value="4"></label><button>Calcular</button></form></section><section class="panel result"><h2>Resultado</h2><p class="display" id="calc-result">—</p><p id="calc-status" role="status">Experimente digitar “ultimo” depois de uma operação válida.</p><ol id="calc-history"></ol></section></div>
+<footer><span>Java · Testes de regras</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/Calculadora%20Basica%20em%20Java">Código e documentação ↗</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "cenas": [
+    {
+      "id": "C01",
+      "fato": "F01",
+      "acontecimento": "O sino da estação toca pela primeira vez",
+      "momento": "Dia 2, 06:00",
+      "trecho": "Nara ouviu o sino pela primeira vez às seis."
+    },
+    {
+      "id": "C02",
+      "fato": "F02",
+      "acontecimento": "Nara reabre a passagem norte",
+      "momento": "Dia 2, 09:00",
+      "trecho": "Às nove, Nara ergueu a trava da passagem norte."
+    }
+  ]
+}

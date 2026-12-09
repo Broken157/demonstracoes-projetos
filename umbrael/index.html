@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbrael · Demonstrações</title>
+<meta name="description" content="Experimente comandos digitados e veja quando o assistente pede confirmação para abrir outro app.">
+<link rel="stylesheet" href="../site.css">
+<script src="../dados.js" defer></script><script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
+<main class="wrap" id="conteudo">
+<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Umbrael</span></nav>
+<section class="intro"><h1>Umbrael</h1><p>Experimente comandos digitados e veja quando o assistente pede confirmação para abrir outro app.</p></section>
+<div class="workbench" data-demo="umbrael"><section class="panel"><h2>Comando digitado</h2><form id="commands"><label>Comando<input name="command" value="bateria" maxlength="240" required></label><button>Executar</button></form><div class="choices"><button class="secondary" data-command="bateria">Bateria</button><button class="secondary" data-command="pesquise no Google por cache">Pesquisa Google</button><button class="secondary" data-command="abra o ChatGPT">Abrir ChatGPT</button></div></section><section class="panel result"><h2>Resposta do assistente</h2><p id="assistant-result" class="lead">Digite um comando ou escolha um exemplo.</p><div class="choices" id="assistant-confirm" hidden><button id="allow-action">Confirmar</button><button class="secondary" id="cancel-action">Cancelar</button></div><p class="caption">Simulação web com bateria fictícia e sem acesso ao aparelho. O aplicativo Android está no GitHub.</p></section></div>
+<footer><span>Android · Kotlin</span><a href="https://github.com/Broken157/Umbrael">Código e documentação ↗</a></footer>
+</main>
+</body>
+</html>

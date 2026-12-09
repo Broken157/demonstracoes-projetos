@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xadrez | Guia de movimentos</title>
+  <link rel="stylesheet" href="xadrez.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <p>Guia de xadrez</p>
+    <nav aria-label="Seções do guia">
+      <a href="#movimentos">Movimentos</a>
+      <a href="#final-da-partida">Xeque e xeque-mate</a>
+    </nav>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="intro" aria-labelledby="titulo">
+      <div>
+        <h1>Aprenda a jogar xadrez</h1>
+        <p>Da primeira jogada ao xeque-mate, consulte as regras que orientam cada movimento.</p>
+        <a class="action" href="#movimentos">Explorar as peças</a>
+      </div>
+      <div class="board" aria-hidden="true"><span>♘</span></div>
+    </section>
+    <section id="movimentos" tabindex="-1" aria-labelledby="titulo-movimentos">
+      <h2 id="titulo-movimentos">Movimento das peças</h2>
+      <div class="pieces">
+        <details>
+          <summary><span aria-hidden="true">♙</span> Peão</summary>
+          <p>Avança uma casa se estiver livre. No primeiro movimento, pode avançar duas. Captura uma casa na diagonal à frente.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">♖</span> Torre</summary>
+          <p>Move-se quantas casas quiser na horizontal ou na vertical, até encontrar outra peça.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">♗</span> Bispo</summary>
+          <p>Move-se quantas casas quiser na diagonal, sem saltar peças.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">♘</span> Cavalo</summary>
+          <p>Move-se duas casas em uma direção e uma na perpendicular. Pode saltar sobre outras peças.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">♕</span> Rainha</summary>
+          <p>Move-se em linha reta na horizontal, na vertical ou na diagonal, sem saltar peças.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">♔</span> Rei</summary>
+          <p>Move-se uma casa em qualquer direção desde que a casa de destino não esteja sob ataque.</p>
+        </details>
+      </div>
+    </section>
+    <section id="final-da-partida" tabindex="-1" aria-labelledby="titulo-final">
+      <h2 id="titulo-final">Xeque e xeque-mate</h2>
+      <p>O rei está em xeque quando uma peça adversária o ameaça. Se nenhuma jogada legal eliminar a ameaça, é xeque-mate e a partida termina.</p>
+      <a href="#movimentos">Voltar aos movimentos</a>
+    </section>
+  </main>
+</body>
+</html>
