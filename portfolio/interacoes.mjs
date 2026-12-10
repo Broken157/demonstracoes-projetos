@@ -58,28 +58,111 @@ function palco(root, status) {
 }
 
 function pai(root, status) {
-  const map = {
-    'Pedido': 'A solicitação define o objetivo. Aqui você pode alternar entre uma consulta e uma preparação de publicação.',
-    'Contexto': 'Recupera a fonte autorizada e verifica se a evidência disponível sustenta a resposta.',
-    'Agente': 'Executa a tarefa dentro do escopo atribuído e devolve a resposta ou uma proposta.',
-    'Aprovação': 'O efeito externo depende da autorização adequada. Na simulação, a preparação pode avançar. A publicação depende dessa decisão.',
-    'Verificação': 'Confere o resultado contra a solicitação e as evidências coletadas.'
+  const nodes = {
+    pedido: ['Pedido', [13, 51], [50, 9], 'A solicitação define o objetivo e o escopo da tarefa.'],
+    contexto: ['Contexto', [31, 23], [50, 26], 'Recupera as fontes autorizadas e identifica o que já se sabe sobre a tarefa.'],
+    agente: ['Agente', [48, 51], [50, 43], 'Interpreta a tarefa e escolhe a ação dentro das permissões disponíveis.'],
+    ferramentas: ['Ferramentas', [67, 22], [24, 64], 'Na consulta, lê as fontes disponíveis e reúne evidências sobre o estado do projeto.'],
+    aprovacao: ['Aprovação', [67, 80], [76, 64], 'A preparação pode avançar. Qualquer publicação externa depende da autorização adequada.'],
+    verificacao: ['Verificação', [87, 51], [50, 88], 'Confere a resposta à consulta ou revisa a proposta antes de qualquer publicação.']
   };
-  const graph = element('div', '', 'mini-network');
-  const title = heading('Pedido');
-  function show(index, active) {
-    const path = index === 0 ? ['Pedido', 'Contexto', 'Agente', 'Verificação']
-      : ['Pedido', 'Contexto', 'Agente', 'Aprovação', 'Verificação'];
-    const select = node => {
-      title.textContent = node;
-      status.textContent = map[node];
-    };
-    const activated = active && path.includes(active) ? active : 'Pedido';
-    graph.replaceChildren(choices(path, i => select(path[i]), path.indexOf(activated), 'mini-nodes'));
-    select(activated);
+  const scenarios = [
+    { name: 'Consultar estado', branch: 'ferramentas' },
+    { name: 'Preparar publicação', branch: 'aprovacao' }
+  ];
+  const connections = [
+    ['pedido', 'contexto'], ['contexto', 'agente'],
+    ['agente', 'ferramentas'], ['ferramentas', 'verificacao'],
+    ['agente', 'aprovacao'], ['aprovacao', 'verificacao']
+  ];
+
+  const graph = element('div', '', 'pai-network');
+  const board = element('div', '', 'pai-board');
+  board.setAttribute('role', 'group');
+  board.setAttribute('aria-label', 'Nós da rede do PAI');
+  const trace = element('p', '', 'pai-trace');
+  trace.setAttribute('role', 'status');
+  const detail = element('div', '', 'pai-detail');
+  const detailTitle = heading('');
+  detail.append(detailTitle, status);
+  const controlsByNode = new Map();
+  const pathsByEdge = new Map();
+
+  function describe(id) {
+    detailTitle.textContent = nodes[id][0];
+    status.textContent = nodes[id][3];
+    for (const [key, control] of controlsByNode) {
+      control.setAttribute('aria-pressed', String(key === id));
+    }
   }
-  root.append(choices(['Consultar estado', 'Preparar publicação'], i => show(i, title.textContent)),
-    graph, title, status);
+
+  function svgElement(tag, attributes) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    return node;
+  }
+
+  function connectors(layout, compact = false) {
+    const svg = svgElement('svg', {
+      class: 'pai-links ' + layout, viewBox: '0 0 100 100',
+      preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false'
+    });
+    for (const [from, to] of connections) {
+      const [x1, y1] = nodes[from][compact ? 2 : 1];
+      const [x2, y2] = nodes[to][compact ? 2 : 1];
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const bend = compact ? [x1, my, x2, my] : [mx, y1, mx, y2];
+      const route = 'M ' + x1 + ' ' + y1 + ' C ' + bend.join(' ') + ' ' + x2 + ' ' + y2;
+      const group = svgElement('g', { class: 'pai-edge' });
+      group.append(
+        svgElement('path', { d: route, class: 'pai-link-base', 'vector-effect': 'non-scaling-stroke' }),
+        svgElement('path', { d: route, class: 'pai-link-glow', pathLength: '1', 'vector-effect': 'non-scaling-stroke' })
+      );
+      const key = from + '/' + to;
+      if (!pathsByEdge.has(key)) pathsByEdge.set(key, []);
+      pathsByEdge.get(key).push(group);
+      svg.append(group);
+    }
+    return svg;
+  }
+
+  board.append(connectors('wide'), connectors('compact', true));
+  for (const [id, [name, wide, compact]] of Object.entries(nodes)) {
+    const control = button(name, () => describe(id), 'pai-node');
+    control.style.setProperty('--wide-x', wide[0] + '%');
+    control.style.setProperty('--wide-y', wide[1] + '%');
+    control.style.setProperty('--compact-x', compact[0] + '%');
+    control.style.setProperty('--compact-y', compact[1] + '%');
+    controlsByNode.set(id, control);
+    board.append(control);
+  }
+
+  function show(index) {
+    const { branch } = scenarios[index];
+    const route = ['pedido', 'contexto', 'agente', branch, 'verificacao'];
+    graph.dataset.scenario = branch;
+    for (const [id, control] of controlsByNode) {
+      const step = route.indexOf(id);
+      control.classList.toggle('on-route', step !== -1);
+      control.style.setProperty('--step-delay', Math.max(0, step * 115 - 40) + 'ms');
+      control.setAttribute('aria-label', nodes[id][0] + (step !== -1 ? ' · etapa ' + (step + 1) + ' do trajeto' : ' · fora deste trajeto'));
+    }
+    for (const [edge, groups] of pathsByEdge) {
+      const [from, to] = edge.split('/');
+      const step = route.indexOf(from);
+      const active = step !== -1 && route[step + 1] === to;
+      for (const group of groups) {
+        group.classList.toggle('on-route', active);
+        group.style.setProperty('--step-delay', Math.max(0, step * 115) + 'ms');
+      }
+    }
+    trace.textContent = 'Trajeto: ' + route.map(id => nodes[id][0]).join(' → ');
+    describe(branch);
+  }
+
+  graph.append(board);
+  root.append(choices(scenarios.map(scenario => scenario.name), show), graph, trace, detail);
   show(0);
 }
 
