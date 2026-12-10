@@ -13,7 +13,8 @@
   <script src="portfolio.js" defer></script>
   <script src="trama.js" defer></script>
   <script src="fios.js" defer></script>
-  <script src="previas.js" defer></script>
+  <link rel="stylesheet" href="bancada.css">
+  <script type="module" src="bancada.mjs"></script>
 </head>
 <body>
   <div class="landscape" aria-hidden="true"></div><canvas class="thread-field" id="campo-da-trama" aria-hidden="true"></canvas>
@@ -67,7 +68,7 @@
     </section>
         <section class="experience-section" data-scene="1" id="experiencias" aria-labelledby="experiencias-titulo">
       <div class="container">
-        <div class="experience-heading"><div><h2 id="experiencias-titulo">Experiências</h2><p>Abra o projeto e teste um fluxo por conta própria.</p></div><a href="../">Todas as demonstrações</a></div>
+        <div class="experience-heading"><div><h2 id="experiencias-titulo">Experiências</h2><p>Abra o projeto e teste um fluxo por conta própria.</p></div><div class="experience-shortcuts"><a href="#projetos" data-show-updated>Ver os projetos atualizados</a><a href="../">Todas as demonstrações</a></div></div>
         <div class="experience-rail">
           <a class="experience-link experience-palco" href="https://broken157.github.io/palco-demo/"><strong>Palco</strong><span>Abra o site do Palco e navegue pela versão de demonstração.</span></a>
           <a class="experience-link experience-umbrael" href="https://broken157.github.io/demonstracoes-projetos/umbrael/"><strong>Umbrael</strong><span>Teste comandos em português e veja a beta Android em execução.</span></a>
@@ -81,10 +82,11 @@
         <div class="section-heading">
           <div>
             <h2 id="projetos-titulo">Projetos</h2>
-            <p>Experimente os projetos no navegador e confira a implementação no GitHub.</p>
+            <p>Escolha um projeto e experimente um percurso no próprio aplicativo. Cada ficha também dá acesso à implementação.</p>
           </div>
           <div class="filters" role="group" aria-label="Filtrar projetos" hidden>
             <button type="button" data-filter="Destaques" aria-pressed="true">Destaques</button>
+            <button type="button" data-filter="Atualizados" aria-pressed="false">Atualizados</button>
             <button type="button" data-filter="Todos" aria-pressed="false">Todos</button>
             <button type="button" data-filter="Web" aria-pressed="false">Web</button>
             <button type="button" data-filter="Automação" aria-pressed="false">Automação</button>
@@ -105,16 +107,16 @@
             <div class="project-index" role="group" aria-label="Escolher projeto">
             <button type="button" data-project="palco" data-category="Web" data-featured aria-controls="palco"><span>Palco</span><small>Web</small></button>
             <button type="button" data-project="pai" data-category="Automação" data-featured aria-controls="pai"><span>Personal AI Infrastructure</span><small>Automação</small></button>
-            <button type="button" data-project="umbrael" data-category="Mobile" data-featured aria-controls="umbrael"><span>Umbrael</span><small>Mobile</small></button>
+            <button type="button" data-project="umbrael" data-updated data-category="Mobile" data-featured aria-controls="umbrael"><span>Umbrael</span><small>Mobile</small></button>
             <button type="button" data-project="artify" data-category="Web" data-featured aria-controls="artify"><span>Artify</span><small>Web</small></button>
-            <button type="button" data-project="simulador-locacao" data-category="Web" data-featured aria-controls="simulador-locacao"><span>Estúdio de Eventos</span><small>Web</small></button>
-            <button type="button" data-project="queizy" data-category="Dados" data-featured aria-controls="queizy"><span>Queizy</span><small>Dados</small></button>
-            <button type="button" data-project="swift" data-category="Programação" data-featured aria-controls="swift"><span>Academia Swift</span><small>Programação</small></button>
+            <button type="button" data-project="simulador-locacao" data-updated data-category="Web" data-featured aria-controls="simulador-locacao"><span>Estúdio de Eventos</span><small>Web</small></button>
+            <button type="button" data-project="queizy" data-updated data-category="Dados" data-featured aria-controls="queizy"><span>Queizy</span><small>Dados</small></button>
+            <button type="button" data-project="swift" data-updated data-category="Programação" data-featured aria-controls="swift"><span>Academia Swift</span><small>Programação</small></button>
             <button type="button" data-project="aluguel-carros" data-category="Web" aria-controls="aluguel-carros"><span>Aluguel de carros</span><small>Web</small></button>
             <button type="button" data-project="calculadora-java" data-category="Programação" aria-controls="calculadora-java"><span>Calculadora Java</span><small>Programação</small></button>
-            <button type="button" data-project="post-it" data-category="Web" aria-controls="post-it"><span>Mural de Notas</span><small>Web</small></button>
-            <button type="button" data-project="xadrez" data-category="Web" aria-controls="xadrez"><span>Mesa de Xadrez</span><small>Web</small></button>
-            <button type="button" data-project="tenis" data-category="Web" aria-controls="tenis"><span>Placar de Tênis</span><small>Web</small></button>
+            <button type="button" data-project="post-it" data-updated data-category="Web" aria-controls="post-it"><span>Mural de Notas</span><small>Web</small></button>
+            <button type="button" data-project="xadrez" data-updated data-category="Web" aria-controls="xadrez"><span>Mesa de Xadrez</span><small>Web</small></button>
+            <button type="button" data-project="tenis" data-updated data-category="Web" aria-controls="tenis"><span>Placar de Tênis</span><small>Web</small></button>
             <button type="button" data-project="lightnovel" data-category="Criativo" aria-controls="lightnovel"><span>LightNovel</span><small>Criativo</small></button>
             </div>
           </div>
@@ -145,7 +147,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/pai-demo/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/pai">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -165,7 +166,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/umbrael/">Abrir projeto</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Umbrael">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -204,7 +204,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/simulador-locacao/">Abrir projeto</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/LocacaoEvento-SpringBoot/LocacaoEvento">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -224,7 +223,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/queizy/">Abrir projeto</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/Banco%20de%20Dados%20-%20Queizy">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -243,7 +241,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/swift/">Abrir projeto</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projeto-POO-swift">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -262,7 +259,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/aluguel-carros/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/aluguelDeCarros">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -281,7 +277,6 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/calculadora-java/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/Calculadora%20Basica%20em%20Java">Ver no GitHub</a>
-                  <button class="button button-outline inline-button" type="button" data-inline-demo aria-expanded="false" hidden>Testar aqui</button>
                   <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
@@ -426,5 +421,20 @@
   <footer class="footer">
     <div class="container footer-inner"><span>Diogo Mascarenhas · São Paulo, SP</span><button class="ambient-toggle" id="pausar-campo" type="button" hidden>Pausar movimento de fundo</button><a href="#inicio">Voltar ao início</a></div>
   </footer>
+  <dialog class="workbench-dialog" id="project-workbench" aria-labelledby="workbench-title" aria-describedby="workbench-instructions">
+    <header class="workbench-head">
+      <div><p id="workbench-scenario"></p><h2 id="workbench-title"></h2></div>
+      <form method="dialog"><button type="submit" class="button button-outline" autofocus>Voltar ao portfólio</button></form>
+    </header>
+    <div class="workbench-guide">
+      <p id="workbench-instructions"></p>
+      <div class="workbench-actions">
+        <button type="button" class="button button-outline" id="workbench-complete">Marcar como testado</button>
+        <a class="button button-outline" id="workbench-external" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+      </div>
+      <p class="visually-hidden" id="workbench-status" role="status"></p>
+    </div>
+    <div class="workbench-viewport" id="workbench-viewport"></div>
+  </dialog>
 </body>
 </html>

@@ -30,6 +30,7 @@
 
   function matches(choice) {
     if (filter === "Destaques") return choice.hasAttribute("data-featured");
+    if (filter === "Atualizados") return choice.hasAttribute("data-updated");
     return filter === "Todos" || choice.dataset.category === filter;
   }
 
@@ -64,6 +65,12 @@
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     filter = button.dataset.filter;
+    apply();
+  });
+
+  document.querySelector("[data-show-updated]")?.addEventListener("click", () => {
+    filter = "Atualizados";
+    search.value = "";
     apply();
   });
 
