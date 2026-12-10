@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0f14">
+  <meta name="description" content="Portfólio de Diogo Mascarenhas. Desenvolvimento de software, automação, IA aplicada e integrações.">
+  <meta property="og:title" content="Diogo Mascarenhas | Portfólio">
+  <meta property="og:description" content="Backend, automação e IA aplicada. Confira meus projetos e baixe meu currículo.">
+  <meta property="og:type" content="website">
+  <title>Diogo Mascarenhas | Automação e IA Aplicada</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+  <script src="trama.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header id="inicio" class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Diogo Mascarenhas, início"><span class="brand-mark" aria-hidden="true">DM</span><span class="brand-name">Diogo Mascarenhas</span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+        <a class="button button-outline nav-cv" href="Diogo-Mascarenhas-Curriculo.pdf" download>Currículo PDF</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="nome">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="nome">Diogo<br>Mascarenhas</h1>
+          <p class="hero-role">Desenvolvedor Júnior<span>Automação e IA Aplicada</span></p>
+          <p class="hero-intro">Desenvolvo backends, integro sistemas e crio automações para reduzir trabalho manual.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projetos">Explorar projetos</a>
+            <a class="button button-outline mobile-cv" href="Diogo-Mascarenhas-Curriculo.pdf" download>Currículo PDF</a>
+          </div>
+        </div>
+        <figure class="scene">
+          <div class="scene-viewport">
+            <canvas id="trama-3d" aria-hidden="true"></canvas>
+            <div class="scene-fallback" aria-hidden="true"></div>
+          </div>
+          <figcaption class="scene-controls" hidden>
+            <span class="scene-hint">Arraste para girar</span>
+            <div class="scene-buttons" role="group" aria-label="Girar a escultura em 3D">
+              <button type="button" data-turn="-1" aria-label="Girar à esquerda"><span class="chevron left" aria-hidden="true"></span></button>
+              <button type="button" data-turn="1" aria-label="Girar à direita"><span class="chevron" aria-hidden="true"></span></button>
+              <button type="button" data-turn="reset" aria-label="Restaurar posição inicial"><span class="reset-icon" aria-hidden="true">↺</span></button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="projects-section" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2 id="projetos-titulo">Projetos</h2>
+            <p>Experimente os projetos no navegador e confira a implementação no GitHub.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar projetos" hidden>
+            <button type="button" data-filter="Destaques" aria-pressed="true">Destaques</button>
+            <button type="button" data-filter="Todos" aria-pressed="false">Todos</button>
+            <button type="button" data-filter="Web" aria-pressed="false">Web</button>
+            <button type="button" data-filter="Automação" aria-pressed="false">Automação</button>
+            <button type="button" data-filter="Mobile" aria-pressed="false">Mobile</button>
+            <button type="button" data-filter="Dados" aria-pressed="false">Dados</button>
+            <button type="button" data-filter="Programação" aria-pressed="false">Programação</button>
+            <button type="button" data-filter="Criativo" aria-pressed="false">Criativo</button>
+          </div>
+        </div>
+        <p id="projeto-status" class="visually-hidden" role="status"></p>
+        <div class="project-explorer">
+          <div class="index-column" hidden>
+            <p class="index-count" aria-hidden="true"></p>
+            <div class="project-index" role="group" aria-label="Escolher projeto">
+            <button type="button" data-project="palco" data-category="Web" data-featured aria-controls="palco"><span>Palco</span><small>Web</small></button>
+            <button type="button" data-project="pai" data-category="Automação" data-featured aria-controls="pai"><span>Personal AI Infrastructure</span><small>Automação</small></button>
+            <button type="button" data-project="umbrael" data-category="Mobile" data-featured aria-controls="umbrael"><span>Umbrael</span><small>Mobile</small></button>
+            <button type="button" data-project="artify" data-category="Web" data-featured aria-controls="artify"><span>Artify</span><small>Web</small></button>
+            <button type="button" data-project="simulador-locacao" data-category="Web" data-featured aria-controls="simulador-locacao"><span>Simulador de locação</span><small>Web</small></button>
+            <button type="button" data-project="queizy" data-category="Dados" data-featured aria-controls="queizy"><span>Queizy</span><small>Dados</small></button>
+            <button type="button" data-project="swift" data-category="Programação" data-featured aria-controls="swift"><span>Academia em Swift</span><small>Programação</small></button>
+            <button type="button" data-project="aluguel-carros" data-category="Web" aria-controls="aluguel-carros"><span>Aluguel de carros</span><small>Web</small></button>
+            <button type="button" data-project="calculadora-java" data-category="Programação" aria-controls="calculadora-java"><span>Calculadora Java</span><small>Programação</small></button>
+            <button type="button" data-project="post-it" data-category="Web" aria-controls="post-it"><span>Post-it</span><small>Web</small></button>
+            <button type="button" data-project="xadrez" data-category="Web" aria-controls="xadrez"><span>Xadrez</span><small>Web</small></button>
+            <button type="button" data-project="tenis" data-category="Web" aria-controls="tenis"><span>Tênis</span><small>Web</small></button>
+            <button type="button" data-project="lightnovel" data-category="Criativo" aria-controls="lightnovel"><span>LightNovel</span><small>Criativo</small></button>
+            </div>
+          </div>
+          <div class="project-panels">
+            <article class="project" id="palco" aria-labelledby="palco-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Estudo de caso</p><h3 id="palco-titulo">Palco</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/palco/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/projetoPJI/tree/main/docs/estudo-candidatura">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/palco/" aria-label="Abrir demonstração de Palco">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/palco.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Palco">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Plataforma que conecta artistas e contratantes. O estudo acompanha a candidatura de uma artista, da interface até a persistência no banco.</p>
+                <div class="project-row"><h4>Minha contribuição</h4><p>Desenvolvi o backend e a integração. Fui o principal responsável pelos requisitos funcionais e também participei do design no Figma e da documentação.</p></div>
+                <div class="project-row"><h4>O que experimentar</h4><p>Simule a confirmação, a retirada e a recandidatura. Uma terceira tentativa é bloqueada e o histórico permanece disponível.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li><li>React</li><li>Figma</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="pai" aria-labelledby="pai-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Demonstração com dados fictícios</p><h3 id="pai-titulo">Personal AI Infrastructure</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/pai/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/pai">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/pai/" aria-label="Abrir demonstração de Personal AI Infrastructure">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/pai.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Personal AI Infrastructure">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Infraestrutura para organizar projetos e fluxos de trabalho com IA, com rotinas de diagnóstico e registro de evidências.</p>
+                <div class="project-row"><h4>Minha contribuição</h4><p>Defini o fluxo e validei rotinas sob demanda para diagnóstico, mudanças no Git e verificação de entregas.</p></div>
+                <div class="project-row"><h4>O que experimentar</h4><p>Compare o diagnóstico de uma entrega incompleta com a correção registrada no Git e a verificação final. A demonstração inclui a saída JSON da ferramenta.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Python</li><li>PowerShell</li><li>Git</li><li>Codex</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="umbrael" aria-labelledby="umbrael-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Simulação web e gravação no Android</p><h3 id="umbrael-titulo">Umbrael</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/umbrael/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Umbrael">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/umbrael/" aria-label="Abrir demonstração de Umbrael">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/umbrael.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Umbrael">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Assistente Android em português com ativação por toque e painel de comandos digitados. A versão pública é a 13.0.0-beta02.</p>
+                <div class="project-row"><h4>Minha contribuição</h4><p>Defini o fluxo de interação, preparei uma beta e testei uma versão inicial em um Galaxy A51.</p></div>
+                <div class="project-row"><h4>O que experimentar</h4><p>Experimente comandos de bateria, pesquisa e abertura do ChatGPT. A página também tem uma gravação da beta no Android 15.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Android</li><li>Kotlin</li><li>APK beta</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="artify" aria-labelledby="artify-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Percurso institucional</p><h3 id="artify-titulo">Artify</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/artify/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/artify">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/artify/" aria-label="Abrir demonstração de Artify">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/artify.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Artify">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Site da equipe responsável pelo Palco. Apresenta as áreas artísticas e introduz a plataforma de trabalho artístico.</p>
+                <div class="project-row"><h4>Minha contribuição</h4><p>Trabalhei na experiência web e no caminho de acesso à demonstração do Palco.</p></div>
+                <div class="project-row"><h4>O que experimentar</h4><p>Navegue pela apresentação da equipe, pelas áreas artísticas e siga para o caso do Palco.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="simulador-locacao" aria-labelledby="simulador-locacao-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Simulação no navegador</p><h3 id="simulador-locacao-titulo">Simulador de locação</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/simulador-locacao/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/LocacaoEvento-SpringBoot/LocacaoEvento">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/simulador-locacao/" aria-label="Abrir demonstração de Simulador de locação">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/simulador-locacao.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Simulador de locação">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Aplicação Java que calcula orçamentos de eventos com regras de desconto e classificação.</p>
+                <div class="project-row"><h4>Minha contribuição</h4><p>Implementei o cálculo dos valores e descontos e conferi as regras antes da entrega.</p></div>
+                <div class="project-row"><h4>O que experimentar</h4><p>Altere convidados, horas e valor por hora. A simulação mostra a faixa de desconto e o total arredondado em centavos.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Java</li><li>Spring Boot</li><li>Thymeleaf</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="queizy" aria-labelledby="queizy-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Painel com dados de exemplo</p><h3 id="queizy-titulo">Queizy</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/queizy/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/Banco%20de%20Dados%20-%20Queizy">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/queizy/" aria-label="Abrir demonstração de Queizy">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/queizy.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Queizy">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Banco relacional MySQL para uma loja de exemplo, com visões de compras finalizadas e agregados de vendas.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Filtre vendas por mês, compare categorias e confira a conciliação dos valores dos itens com o total dos pedidos.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>SQL</li><li>MySQL</li><li>Modelagem relacional</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="swift" aria-labelledby="swift-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Simulação das regras</p><h3 id="swift-titulo">Academia em Swift</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/swift/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projeto-POO-swift">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/swift/" aria-label="Abrir demonstração de Academia em Swift">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/swift.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Academia em Swift">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Projeto de orientação a objetos que modela pessoas, planos, aulas e inscrições em uma academia.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Inscreva pessoas em uma turma e teste duplicidade, lotação e cancelamento. O repositório inclui o programa de terminal e o cenário de verificação.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Swift</li><li>POO</li><li>SwiftPM</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="aluguel-carros" aria-labelledby="aluguel-carros-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Simulação no navegador</p><h3 id="aluguel-carros-titulo">Aluguel de carros</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/aluguel-carros/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/aluguelDeCarros">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/aluguel-carros/" aria-label="Abrir demonstração de Aluguel de carros">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/aluguel-carros.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Aluguel de carros">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Aplicação de reservas de veículos em PHP e SQLite com validação de sobreposição de períodos.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Faça uma reserva e tente cadastrar outra para o mesmo carro em um período sobreposto.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>PHP</li><li>SQLite</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="calculadora-java" aria-labelledby="calculadora-java-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Simulação no navegador</p><h3 id="calculadora-java-titulo">Calculadora Java</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/calculadora-java/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/Calculadora%20Basica%20em%20Java">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/calculadora-java/" aria-label="Abrir demonstração de Calculadora Java">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/calculadora-java.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Calculadora Java">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Calculadora de terminal com operações básicas, fatorial, soma de intervalos e reaproveitamento do resultado anterior.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Explore divisão por zero, limites e precisão inteira. Use «ultimo» para recuperar o último resultado válido.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Java</li><li>Lógica de programação</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="post-it" aria-labelledby="post-it-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Interface interativa</p><h3 id="post-it-titulo">Post-it</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/post-it/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/postit">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/post-it/" aria-label="Abrir demonstração de Post-it">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/post-it.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Post-it">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Quadro de notas com edição, minimização, restauração e persistência no navegador.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Crie e edite uma nota. Recarregue a página para verificar o estado salvo.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>LocalStorage</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="xadrez" aria-labelledby="xadrez-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Guia interativo</p><h3 id="xadrez-titulo">Xadrez</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/xadrez/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/xadrez-tenis/xadrez">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/xadrez/" aria-label="Abrir demonstração de Xadrez">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/xadrez.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Xadrez">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Guia sobre o movimento das peças, com layout responsivo e navegação por teclado.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Use Tab e Enter para explorar as peças e responda ao desafio sobre movimentos.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>HTML</li><li>CSS</li><li>Acessibilidade</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="tenis" aria-labelledby="tenis-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Placar interativo</p><h3 id="tenis-titulo">Tênis</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/tenis/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/xadrez-tenis/tenis">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/tenis/" aria-label="Abrir demonstração de Tênis">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/tenis.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Tênis">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Projeto web para apresentar as regras do tênis e experimentar a pontuação de um game.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Distribua pontos até 40–40 e teste como funcionam a vantagem e a vitória por dois pontos.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+              </div>
+            </article>
+            <article class="project" id="lightnovel" aria-labelledby="lightnovel-titulo">
+              <header class="project-heading">
+                <div><p class="project-type">Exemplo fictício de revisão</p><h3 id="lightnovel-titulo">LightNovel</h3></div>
+                <div class="project-actions">
+                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/lightnovel/">Abrir demonstração</a>
+                  <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/lightnovel">Ver no GitHub</a>
+                </div>
+              </header>
+              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/lightnovel/" aria-label="Abrir demonstração de LightNovel">
+                <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/lightnovel.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de LightNovel">
+              </a>
+              <div class="project-body">
+                <p class="project-description">Projeto autoral de ficção. O material público mostra uma ferramenta para verificar a continuidade entre cenas.</p>
+                <div class="project-row"><h4>O que experimentar</h4><p>Compare um rascunho com a versão revisada e veja como o verificador aponta uma divergência de horário.</p></div>
+                <div class="project-row"><h4>Tecnologias</h4><ul class="project-tech"><li>Python</li><li>Continuidade editorial</li></ul></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="collection-link"><a href="https://broken157.github.io/demonstracoes-projetos/">Ver a coleção completa de demonstrações</a></p>
+      </div>
+    </section>
+    <section class="about-section" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <h2 id="sobre-titulo">Sobre mim</h2>
+          <p>Gosto de entender o problema, escrever os requisitos e acompanhar a solução até os testes. No Palco, trabalhei da definição das funcionalidades à integração do sistema.</p>
+          <p>Nos projetos autorais, conduzo as decisões e uso ferramentas de IA para explorar alternativas e acelerar etapas. Revisão, testes e documentação fazem parte de como incorporo essas mudanças.</p>
+        </div>
+        <div class="about-facts">
+          <div>
+            <h3>Formação</h3>
+            <div class="fact-values">
+            <p><strong>Ensino médio</strong> · Formação técnica em Informática para Internet</p>
+            <p>Instituto Federal de São Paulo · Campus São Miguel Paulista</p>
+            </div>
+          </div>
+          <div>
+            <h3>Tecnologias nos projetos</h3>
+            <div class="fact-values">
+            <ul class="tech-list" aria-label="Tecnologias nos projetos">
+              <li>Java</li><li>Spring Boot</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>Git</li><li>Python</li><li>PowerShell</li><li>React</li><li>Figma</li>
+            </ul>
+            </div>
+          </div>
+          <div>
+            <h3>Cursos e idiomas</h3>
+            <div class="fact-values">
+            <p>Lógica de Programação e Programação Orientada a Objetos em Swift · Mackenzie, 2025</p>
+            <p>Inglês intermediário, com leitura de documentação técnica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="creative-section" aria-labelledby="criativo-titulo">
+      <div class="container creative-inner">
+        <h2 id="criativo-titulo">Lado criativo</h2>
+        <p>Também escrevo ficção. A escultura da abertura nasceu da ideia de <em>Trama</em> na novel que estou criando. Inventar um universo me faz pensar em regras, exceções e em como as partes se conectam. É uma curiosidade que também levo para o código.</p>
+      </div>
+    </section>
+    <section class="contact-section" id="contato" aria-labelledby="contato-titulo">
+      <div class="container contact-inner">
+        <h2 id="contato-titulo">Vamos<br>conversar?</h2>
+        <div class="contact-copy">
+          <p>Busco oportunidades júnior em desenvolvimento, automação e integração de sistemas.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="https://www.linkedin.com/in/diogo-mascarenhas-33628b2b6">LinkedIn</a>
+            <a class="button button-outline" href="https://github.com/Broken157">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner"><span>Diogo Mascarenhas · São Paulo, SP</span><a href="#inicio">Voltar ao início</a></div>
+  </footer>
+</body>
+</html>
