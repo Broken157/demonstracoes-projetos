@@ -1,21 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aluguel de carros · Demonstrações</title>
-<meta name="description" content="Escolha o veículo e o período para ver a regra de conflito de reservas.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f14"><title>Aluguel de carros · Demonstrações</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="frota.css"><script src="frota.js" defer></script></head><body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Aluguel de carros</span></nav>
-<section class="intro"><h1>Aluguel de carros</h1><p>Escolha o veículo e o período para ver a regra de conflito de reservas.</p></section>
-<div class="workbench" data-demo="aluguel-carros"><section class="panel"><h2>Dados da reserva</h2><form id="booking"><label>Veículo<select name="veiculo"><option value="compacto">Compacto A</option><option value="sedan">Sedã B</option></select></label><label>Retirada<input name="inicio" type="date" value="2030-05-10" required></label><label>Devolução<input name="fim" type="date" value="2030-05-12" required></label><button>Confirmar reserva</button></form></section><section class="panel result"><h2>Reservas da sessão</h2><p id="booking-status" role="status">Escolha as datas da primeira reserva.</p><ul id="bookings"></ul><p class="caption">Simulação no navegador. A implementação PHP usa SQLite e devolve HTTP 409 para sobreposição.</p></section></div>
-<footer><span>PHP · SQLite</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/aluguelDeCarros">Código e documentação ↗</a></footer>
-</main>
-</body>
-</html>
+<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><nav class="hub-nav" aria-label="Links do projeto"><a href="../portfolio/">Portfólio</a><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/aluguelDeCarros">GitHub</a></nav></div></header>
+<main class="wrap" id="conteudo"><section class="intro"><h1>Aluguel de carros</h1><p>Compare quatro categorias de veículo, monte uma cotação e teste a disponibilidade para o período escolhido.</p></section>
+<div class="workbench fleet-board"><section class="panel"><h2>Escolha o veículo</h2><div class="fleet" id="fleet" role="group" aria-label="Veículos">
+<button class="fleet-option secondary" type="button" data-car="compacto" aria-pressed="true"><strong>Compacto</strong><span>4 lugares · manual</span><span class="daily">R$ 115 por dia</span></button>
+<button class="fleet-option secondary" type="button" data-car="seda" aria-pressed="false"><strong>Sedã</strong><span>5 lugares · automático</span><span class="daily">R$ 159 por dia</span></button>
+<button class="fleet-option secondary" type="button" data-car="suv" aria-pressed="false"><strong>SUV</strong><span>5 lugares · automático</span><span class="daily">R$ 219 por dia</span></button>
+<button class="fleet-option secondary" type="button" data-car="familiar" aria-pressed="false"><strong>Familiar</strong><span>7 lugares · automático</span><span class="daily">R$ 265 por dia</span></button>
+</div><form id="booking"><div class="booking-dates"><label>Retirada<input name="inicio" type="date" required></label><label>Devolução<input name="fim" type="date" required></label></div><fieldset class="extras"><legend>Adicionais opcionais</legend><label><input name="protecao" type="checkbox"> Proteção · R$ 29/dia</label><label><input name="cadeira" type="checkbox"> Cadeirinha · R$ 16/dia</label></fieldset><button type="submit">Confirmar reserva</button></form></section>
+<section class="panel result"><h2>Sua cotação</h2><p id="quote-status"></p><dl id="quote" class="quote"><div><dt>Veículo</dt><dd id="quote-model"></dd></div><div><dt>Diárias</dt><dd id="quote-days"></dd></div><div><dt>Adicionais</dt><dd id="quote-extra"></dd></div><div class="total"><dt>Total</dt><dd id="quote-value"></dd></div></dl>
+<p id="booking-status" role="status"></p><h2 class="bookings-title">Reservas da sessão</h2><ul id="bookings" class="bookings"></ul><p class="caption">Valores e frota fictícios. A demonstração reproduz a verificação de sobreposição e não faz cobranças.</p></section></div></main>
+</body></html>

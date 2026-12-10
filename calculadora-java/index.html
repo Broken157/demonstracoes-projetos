@@ -1,21 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora Java · Demonstrações</title>
-<meta name="description" content="Experimente precisão inteira, divisão por zero, limites e reutilização do último resultado.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0f14"><title>Calculadora Java · Demonstrações</title><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="calculadora.css"><script src="teclado.js" defer></script></head><body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Calculadora Java</span></nav>
-<section class="intro"><h1>Calculadora Java</h1><p>Experimente precisão inteira, divisão por zero, limites e reutilização do último resultado.</p></section>
-<div class="workbench" data-demo="calculadora-java"><section class="panel"><h2>Operação</h2><form id="calculator"><label>Primeiro valor<input name="a" placeholder="Inteiro ou ultimo" value="6" required></label><label>Operação<select name="op"><option value="+">Somar</option><option value="-">Subtrair</option><option value="*">Multiplicar</option><option value="/">Dividir</option><option value="!">Fatorial</option><option value="soma">Somar intervalo</option></select></label><label id="second-value">Segundo valor<input name="b" placeholder="Inteiro ou ultimo" value="4"></label><button>Calcular</button></form></section><section class="panel result"><h2>Resultado</h2><p class="display" id="calc-result">—</p><p id="calc-status" role="status">Experimente digitar “ultimo” depois de uma operação válida.</p><ol id="calc-history"></ol></section></div>
-<footer><span>Java · Testes de regras</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/Calculadora%20Basica%20em%20Java">Código e documentação ↗</a></footer>
-</main>
-</body>
-</html>
+<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><nav class="hub-nav" aria-label="Links do projeto"><a href="../portfolio/">Portfólio</a><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/Calculadora%20Basica%20em%20Java">GitHub</a></nav></div></header>
+<main class="wrap" id="conteudo"><section class="intro"><h1>Calculadora Java</h1><p>Uma calculadora de inteiros com teclado interativo, histórico e as regras do exercício em Java.</p></section>
+<div class="calculator-area"><section class="calculator-device" id="calculator" aria-label="Calculadora">
+<div class="calc-display" aria-live="polite"><p id="calc-line"></p><output id="calc-number">0</output></div>
+<div class="calc-keys"><button type="button" class="secondary" data-key="clear" aria-label="Limpar cálculo">AC</button><button type="button" class="secondary" data-key="back" aria-label="Apagar último dígito">⌫</button><button type="button" class="secondary" data-key="sign" aria-label="Inverter sinal">±</button><button type="button" class="key-operation" data-key="/" aria-label="Dividir">÷</button><button type="button" class="secondary" data-key="7">7</button><button type="button" class="secondary" data-key="8">8</button><button type="button" class="secondary" data-key="9">9</button><button type="button" class="key-operation" data-key="*" aria-label="Multiplicar">×</button><button type="button" class="secondary" data-key="4">4</button><button type="button" class="secondary" data-key="5">5</button><button type="button" class="secondary" data-key="6">6</button><button type="button" class="key-operation" data-key="-" aria-label="Subtrair">−</button><button type="button" class="secondary" data-key="1">1</button><button type="button" class="secondary" data-key="2">2</button><button type="button" class="secondary" data-key="3">3</button><button type="button" class="key-operation" data-key="+" aria-label="Somar">+</button><button type="button" class="secondary" data-key="ans" aria-label="Último resultado">ANS</button><button type="button" class="secondary" data-key="0">0</button><button type="button" class="key-operation" data-key="!" aria-label="Fatorial">n!</button><button type="button" class="key-equal" data-key="=" aria-label="Calcular">=</button></div>
+<div class="calc-extra"><button type="button" class="secondary" data-key="range">Somar intervalo</button><p id="calc-status" role="status"></p></div>
+</section><aside class="panel result history-panel"><h2>Histórico</h2><p>Use o teclado físico ou selecione uma operação. Pressione <kbd>Enter</kbd> para calcular e <kbd>Esc</kbd> para limpar.</p><ul id="calc-history"></ul><p class="caption">Divisões usam inteiros e descartam a parte decimal. Selecione um resultado do histórico para reutilizá-lo.</p></aside></div></main>
+</body></html>

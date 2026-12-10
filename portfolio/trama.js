@@ -15,10 +15,12 @@
   const coordinates = new Float32Array(strands * steps * 3);
   const projected = new Float32Array(coordinates.length);
   const buckets = Array.from({ length: levels }, () => []);
-  const colors = Array.from({ length: levels }, (_, index) => {
+  let spectrum = 0;
+  const tones = [[78,33],[94,53],[115,66]];
+  const colors = tones.map(([green,blue]) => Array.from({ length: levels }, (_, index) => {
     const light = index / (levels - 1);
-    return `rgba(255, ${Math.round(78 + light * 106)}, ${Math.round(33 + light * 104)}, ${.18 + light * .72})`;
-  });
+    return `rgba(255, ${Math.round(green + light * 106)}, ${Math.round(blue + light * 104)}, ${.18 + light * .72})`;
+  }));
   let width = 0;
   let height = 0;
   let pixelRatio = 1;
@@ -104,7 +106,7 @@
         context.moveTo(bucket[i], bucket[i + 1]);
         context.lineTo(bucket[i + 2], bucket[i + 3]);
       }
-      context.strokeStyle = colors[index];
+      context.strokeStyle = colors[spectrum][index];
       context.shadowColor = 'rgba(248, 122, 51, .44)';
       context.shadowBlur = index >= levels - 2 ? 7 : 0;
       context.stroke();
@@ -176,6 +178,12 @@
     renderSoon();
   });
 
+  canvas.addEventListener("trama:selecionar", (event) => {
+    spectrum = event.detail;
+    target.yaw = neutral.yaw + spectrum * .74;
+    target.pitch = neutral.pitch + spectrum * .21;
+    renderSoon();
+  });
   new ResizeObserver(resize).observe(canvas);
   canvas.classList.add("is-rendering");
   controls.hidden = false;
