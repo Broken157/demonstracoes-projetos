@@ -1,0 +1,331 @@
+import { $, $$, brl, button, element } from '../project-kit.mjs';
+import { initial, quote, spaces } from '../simulador-locacao/model.mjs';
+import { place, cancel, session, people, roster } from '../swift/model.mjs';
+import { classify } from '../umbrael/comandos.mjs';
+import { lanes, normalize } from '../post-it/model.mjs';
+import { difference, filterOrders, itemTotal } from '../queizy/model.mjs';
+
+const controls = () => element('div', '', 'mini-controls');
+const heading = (text) => element('strong', text, 'mini-display');
+const statusLine = () => {
+  const node = element('p', '', 'mini-status');
+  node.setAttribute('role', 'status');
+  return node;
+};
+function choices(items, select, initial = 0, className = '') {
+  const group = element('div', '', 'mini-controls ' + className);
+  const buttons = items.map((item, index) => {
+    const control = button(item, () => {
+      buttons.forEach((candidate, i) => candidate.setAttribute('aria-pressed', String(i === index)));
+      select(index);
+    });
+    control.setAttribute('aria-pressed', String(initial === index));
+    return control;
+  });
+  group.append(...buttons);
+  return group;
+}
+async function loadJSON(path) {
+  const response = await fetch(new URL(path, import.meta.url));
+  if (!response.ok) throw new Error('O recorte de dados está indisponível.');
+  return response.json();
+}
+
+function palco(root, status) {
+  const steps = ['Vaga aberta', 'Candidatura', 'Consulta'];
+  const detail = [
+    ['Festival da cidade · Música', 'A artista confere o escopo da vaga, o cachê e o perfil do contratante.'],
+    ['Portfólio + apresentação', 'Ao confirmar, a interface envia a candidatura. O backend valida a vaga e registra o vínculo com a artista.'],
+    ['Candidatura no painel', 'O painel consulta a candidatura registrada e exibe seu estado.']
+  ];
+  const title = heading(detail[0][0]);
+  let sent = false;
+  const send = button('Enviar candidatura de teste', () => {
+    sent = true;
+    step.querySelectorAll('button')[2].click();
+    step.querySelectorAll('button')[2].focus();
+  });
+  const step = choices(steps, index => {
+    title.textContent = detail[index][0];
+    status.textContent = index === 2 ? (sent ? 'Candidatura de exemplo registrada. Aparece como enviada no painel.' :
+      'Nenhuma candidatura neste cenário. Volte à etapa Candidatura para testar o envio.') : detail[index][1];
+    send.hidden = index !== 1;
+    send.disabled = sent;
+  }, 0, 'mini-steps');
+  send.hidden = true;
+  status.textContent = detail[0][1];
+  root.append(step, title, send, status);
+}
+
+function pai(root, status) {
+  const map = {
+    'Pedido': 'A solicitação define o objetivo. Aqui você pode alternar entre uma consulta e uma preparação de publicação.',
+    'Contexto': 'Recupera a fonte autorizada e verifica se a evidência disponível sustenta a resposta.',
+    'Agente': 'Executa a tarefa dentro do escopo atribuído e devolve a resposta ou uma proposta.',
+    'Aprovação': 'O efeito externo depende da autorização adequada. Na simulação, a preparação pode avançar. A publicação depende dessa decisão.',
+    'Verificação': 'Confere o resultado contra a solicitação e as evidências coletadas.'
+  };
+  const graph = element('div', '', 'mini-network');
+  const title = heading('Pedido');
+  function show(index, active) {
+    const path = index === 0 ? ['Pedido', 'Contexto', 'Agente', 'Verificação']
+      : ['Pedido', 'Contexto', 'Agente', 'Aprovação', 'Verificação'];
+    const select = node => {
+      title.textContent = node;
+      status.textContent = map[node];
+    };
+    const activated = active && path.includes(active) ? active : 'Pedido';
+    graph.replaceChildren(choices(path, i => select(path[i]), path.indexOf(activated), 'mini-nodes'));
+    select(activated);
+  }
+  root.append(choices(['Consultar estado', 'Preparar publicação'], i => show(i, title.textContent)),
+    graph, title, status);
+  show(0);
+}
+
+function umbrael(root, status) {
+  const terminal = element('div', '', 'mini-terminal');
+  const line = element('code', '> bateria');
+  const commands = ['bateria', 'converta 1,5 km para m', 'pesquise no Google por café'];
+  function send(index) {
+    const command = commands[index];
+    const result = classify(command);
+    line.textContent = '> ' + command;
+    status.textContent = result.kind === 'confirm'
+      ? 'Aguardando confirmação no Android · ' + result.target + ' · “' + result.query + '”.'
+      : result.action + ' · ' + result.value + (result.note ? ' · ' + result.note : '');
+  }
+  terminal.append(line, status);
+  root.append(terminal, choices(['Bateria', 'Converter distância', 'Pesquisar'], send));
+  send(0);
+}
+
+function artify(root, status) {
+  const boards = [
+    ['Música', 'Laranja', 'Ritmo e contraste', '#f59361', 'music'],
+    ['Dança', 'Lilás', 'Movimento e ritmo visual', '#bd9de7', 'dance'],
+    ['Arte e Tecnologia', 'Verde', 'Estrutura e experimentação', '#9dd5bf', 'tech']
+  ];
+  const poster = element('div', '', 'mini-poster');
+  const word = element('strong');
+  poster.append(word);
+  function show(index) {
+    const [name, palette, idea, color, shape] = boards[index];
+    poster.style.setProperty('--poster-ink', color);
+    poster.dataset.shape = shape;
+    word.textContent = name;
+    status.textContent = 'Estudo visual · ' + palette + ' · ' + idea + '.';
+  }
+  root.append(poster, choices(boards.map(board => board[0]), show), status);
+  show(0);
+}
+
+function events(root, status) {
+  const label = element('label', '', 'mini-field');
+  const count = element('strong');
+  const guests = element('input');
+  guests.type = 'range';
+  guests.min = 20;
+  guests.max = 240;
+  guests.step = 5;
+  guests.value = initial.guests;
+  label.append(count, guests);
+  const price = heading('');
+  const capacity = element('meter');
+  capacity.min = 0;
+  capacity.max = Number(guests.max);
+  capacity.setAttribute('aria-label', 'Ocupação do espaço');
+  let space = initial.space;
+  function paint() {
+    const result = quote({ ...initial, space, guests: guests.value });
+    count.textContent = result.guests + ' convidados';
+    capacity.max = result.space.capacity;
+    capacity.value = Math.min(result.guests, result.space.capacity);
+    price.textContent = brl(result.total);
+    status.textContent = result.space.name + ' · 4 horas e som · ' + (result.overflow
+      ? result.overflow + ' pessoas acima da capacidade.' : result.space.capacity + ' lugares disponíveis no espaço.');
+  }
+  guests.addEventListener('input', paint);
+  root.append(label, choices(spaces.map(item => item.name), i => { space = spaces[i].id; paint(); }),
+    capacity, price, status);
+  paint();
+}
+
+async function queizy(root, status) {
+  status.textContent = 'Carregando pedidos de exemplo…';
+  root.append(status);
+  const orders = await loadJSON('../queizy/pedidos.json');
+  const divergent = filterOrders(orders, { status: 'different' })[0];
+  const reconciled = orders.find(order => order.closed && !difference(order));
+  const samples = [divergent, reconciled];
+  const chart = element('div', '', 'mini-audit');
+  const metrics = [heading(''), heading('')];
+  for (const [index, label] of ['Registrado', 'Soma dos itens'].entries()) {
+    const column = element('div');
+    const bar = element('span', '', 'mini-audit-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    column.append(element('span', label), metrics[index], bar);
+    chart.append(column);
+  }
+  function audit(index) {
+    const order = samples[index];
+    const sums = [order.total, itemTotal(order)];
+    const max = Math.max(...sums, 1);
+    metrics.forEach((metric, i) => {
+      metric.textContent = brl(sums[i]);
+      metric.nextElementSibling.style.width = (sums[i] / max * 100) + '%';
+    });
+    const delta = difference(order);
+    status.textContent = delta ? 'Diferença de ' + brl(Math.abs(delta)) + ' no pedido #' + order.id + '.' : 'Pedido #' + order.id + ' conciliado.';
+  }
+  root.prepend(choices(samples.map(order => 'Pedido #' + order.id), audit), chart);
+  audit(0);
+}
+
+function swift(root, status) {
+  const { capacity, name, time } = roster.find(item => item.id === 'pilates');
+  const date = 'exemplo|pilates';
+  let state = {};
+  const seats = element('div', '', 'mini-seats');
+  const line = heading(name + ' · ' + time);
+  const actions = controls();
+  const register = button('Colocar Lia na fila', () => {
+    const result = place(state, date, 'lia', capacity);
+    state = result.state;
+    paint('Lia entrou na fila.');
+  });
+  const release = button('Liberar a vaga de Iara', () => {
+    const result = cancel(state, date, 'iara');
+    state = result.state;
+    paint(result.promoted ? 'Lia foi promovida da fila para a vaga.' : 'Vaga liberada.');
+  });
+  const reset = button('Reiniciar turma', () => { state = {}; paint(); });
+  function paint(message = 'A aula começou lotada. Entre na fila e libere uma vaga.') {
+    const booked = session(state, date);
+    seats.replaceChildren(...Array.from({ length: capacity }, (_, index) => {
+      const person = people.find(item => item.id === booked.bookings[index]);
+      return element('span', person?.name ?? 'Vaga livre');
+    }));
+    register.disabled = booked.waitlist.includes('lia') || booked.bookings.includes('lia') || !booked.bookings.includes('iara');
+    release.disabled = !booked.waitlist.includes('lia') || !booked.bookings.includes('iara');
+    status.textContent = message + ' · ' + booked.waitlist.length + ' na fila.';
+  }
+  actions.append(register, release, reset);
+  root.append(line, seats, actions, status);
+  paint();
+}
+
+function rental(root, status) {
+  const schedule = [
+    ['12–14 dez.', 2, false], ['14–17 dez.', 3, true], ['17–19 dez.', 2, false]
+  ];
+  const rates = [11500, 15900, 21900, 26500];
+  let category = 0;
+  let periodIndex = 0;
+  const price = heading('');
+  function paint() {
+    const [period, days, booked] = schedule[periodIndex];
+    const hasConflict = booked && category === 0;
+    price.textContent = brl(days * rates[category]);
+    status.textContent = period + ' · ' + days + ' diárias · ' +
+      (hasConflict ? 'Compacto já reservado. Troque a categoria ou o período.' : 'Disponível no calendário de exemplo.');
+  }
+  root.append(choices(['Compacto', 'Sedã', 'SUV', 'Familiar'], i => { category = i; paint(); }),
+    choices(schedule.map(([period]) => period), i => { periodIndex = i; paint(); }, 0, 'mini-calendar'), price, status);
+  paint();
+}
+
+function mural(root, status) {
+  let note = normalize({ id: 'portfolio', title: 'Revisar o portfólio', lane: 'todo', color: 'peach' });
+  const columns = element('div', '', 'mini-kanban');
+  const card = element('div', note.title, 'mini-note');
+  const panels = lanes.map(lane => {
+    const col = element('div');
+    col.append(element('span', lane.title));
+    columns.append(col);
+    return col;
+  });
+  function move(index) {
+    note = normalize({ ...note, lane: lanes[index].id });
+    panels[index].append(card);
+    status.textContent = 'Nota em ' + lanes[index].title + '.';
+  }
+  root.append(columns, choices(lanes.map(lane => 'Mover para ' + lane.title.toLocaleLowerCase('pt-BR')), move), status);
+  move(0);
+}
+
+async function novel(root, status) {
+  status.textContent = 'Carregando a cena fictícia…';
+  root.append(status);
+  const [{ fatos }, { cenas }] = await Promise.all([
+    loadJSON('../lightnovel/canon.json'), loadJSON('../lightnovel/cenas-rascunho.json')
+  ]);
+  const scene = cenas.find(candidate => candidate.id === 'C02');
+  const fact = fatos.find(candidate => candidate.id === scene.fato);
+  const fragments = [...new Set([scene.momento, fact.momento])];
+  const excerpt = element('blockquote', scene.trecho, 'mini-excerpt');
+  const clue = element('p', '');
+  clue.append(element('span', 'Registro de continuidade · ' + fact.acontecimento + ' · '),
+    element('strong', fact.momento));
+  root.prepend(excerpt, clue, choices(fragments, index => {
+    const chosen = fragments[index];
+    status.textContent = chosen === fact.momento
+      ? 'Continuidade conferida. O horário coincide com o registro.'
+      : 'Divergência. A cena ficou uma hora adiantada em relação ao registro.';
+  }, -1));
+  status.textContent = 'Qual horário deve entrar na revisão?';
+}
+
+const game = name => async (root, status) => {
+  const module = await import('./jogos-na-ficha.mjs');
+  module[name](root, status);
+};
+const interactions = {
+  palco: ['Da vaga à candidatura', palco],
+  pai: ['Rede de agentes · simulação', pai],
+  umbrael: ['Bancada de comandos · Android', umbrael],
+  artify: ['Estudo de direção visual', artify],
+  'simulador-locacao': ['Orçamento em tempo real', events],
+  queizy: ['Conciliação de pedidos', queizy],
+  swift: ['Fila de espera ao vivo', swift],
+  'aluguel-carros': ['Disponibilidade da frota', rental],
+  'calculadora-java': ['Calculadora de inteiros', game('calculator')],
+  'post-it': ['Mova a nota pelo mural', mural],
+  xadrez: ['Desafio · mate em um', game('chess')],
+  tenis: ['Ponto decisivo · 40–40', game('tennis')],
+  lightnovel: ['Oficina de continuidade', novel]
+};
+
+async function mount(project) {
+  const [name, render] = interactions[project.id];
+  const sample = element('section', '', 'project-mini');
+  const title = element('h4', name);
+  title.id = project.id + '-interaction';
+  sample.setAttribute('aria-labelledby', title.id);
+  sample.append(title);
+  $('.project-heading', project).after(sample);
+  const status = statusLine();
+  try {
+    await render(sample, status);
+  } catch (error) {
+    status.textContent = 'A interação está indisponível. Abra a demonstração completa pelo link da ficha.';
+    if (!status.isConnected) sample.append(status);
+    console.error(error);
+  }
+  const preview = $('.project-preview', project);
+  const details = element('details', '', 'project-capture');
+  details.append(element('summary', 'Ver captura da demonstração'));
+  preview.before(details);
+  details.append(preview);
+}
+
+const projects = $$('.project').filter(project => Object.hasOwn(interactions, project.id));
+const observer = new MutationObserver(records => {
+  for (const { target } of records) {
+    if (!target.hidden && !$('.project-mini', target)) mount(target);
+  }
+});
+for (const project of projects) {
+  observer.observe(project, { attributes: true, attributeFilter: ['hidden'] });
+  if (!project.hidden) mount(project);
+}
