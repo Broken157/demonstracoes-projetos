@@ -392,7 +392,7 @@ function mural(root, status) {
   move(0);
 }
 
-async function novel(root, status) {
+async function continuity(root, status) {
   status.textContent = 'Carregando a cena fictícia…';
   root.append(status);
   const [{ fatos }, { cenas }] = await Promise.all([
@@ -414,6 +414,24 @@ async function novel(root, status) {
   status.textContent = 'Qual horário deve entrar na revisão?';
 }
 
+async function novel(root, status) {
+  const { lantern } = await import('./lanterna.mjs');
+  lantern(root, status);
+  const workshop = element('details', '', 'lanterna-oficina');
+  const excerpt = element('div', '', 'lanterna-oficina-conteudo');
+  workshop.append(element('summary', 'Experimentar a oficina de continuidade'), excerpt);
+  root.append(workshop);
+  workshop.addEventListener('toggle', async () => {
+    if (!workshop.open || excerpt.firstChild) return;
+    const message = statusLine();
+    try {
+      await continuity(excerpt, message);
+    } catch {
+      message.textContent = 'A amostra está indisponível. Use o link da demonstração na ficha.';
+    }
+  });
+}
+
 const game = name => async (root, status) => {
   const module = await import('./jogos-na-ficha.mjs');
   module[name](root, status);
@@ -431,7 +449,7 @@ const interactions = {
   'post-it': ['Mova a nota pelo mural', mural],
   xadrez: ['Desafio · mate em um', game('chess')],
   tenis: ['Ponto decisivo · 40–40', game('tennis')],
-  lightnovel: ['Oficina de continuidade', novel]
+  lightnovel: ['Lanterna da LightNovel', novel]
 };
 
 async function mount(project) {
