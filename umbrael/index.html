@@ -1,26 +1,170 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Umbrael · Demonstrações</title>
-<meta name="description" content="Experimente comandos digitados e veja quando o assistente pede confirmação para abrir outro app.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Umbrael</span></nav>
-<section class="intro"><h1>Umbrael</h1><p>Experimente comandos digitados e veja quando o assistente pede confirmação para abrir outro app.</p></section>
-<p class="caption"><a class="button" href="https://broken157.github.io/umbrael-demo/">Abrir a nova experiência de Umbrael</a></p>
-<div class="workbench" data-demo="umbrael"><section class="panel"><h2>Comando digitado</h2><form id="commands"><label>Comando<input name="command" value="bateria" maxlength="240" required></label><button>Executar</button></form><div class="choices"><button class="secondary" data-command="bateria">Bateria</button><button class="secondary" data-command="pesquise no Google por cache">Pesquisa Google</button><button class="secondary" data-command="abra o ChatGPT">Abrir ChatGPT</button></div></section><section class="panel result"><h2>Resposta do assistente</h2><p id="assistant-result" class="lead">Digite um comando ou escolha um exemplo.</p><div class="choices" id="assistant-confirm" hidden><button id="allow-action">Confirmar</button><button class="secondary" id="cancel-action">Cancelar</button></div><p class="caption">Simulação web com bateria fictícia e sem acesso ao aparelho. O aplicativo Android está no GitHub.</p></section></div>
-<footer><span>Android · Kotlin</span><a href="https://github.com/Broken157/Umbrael">Código e documentação ↗</a></footer>
-<section class="recording" id="gravacao" aria-labelledby="titulo-gravacao">
-  <div><h2 id="titulo-gravacao">Gravação do aplicativo Android</h2><p>Umbrael 13.0.0-beta02 em um emulador Android 15 com perfil Medium Phone. O app informa o nível de bateria, pede confirmação para uma pesquisa e abre o Chrome em modo avião.</p><p><a href="https://github.com/Broken157/Umbrael/releases/tag/v13.0.0-beta02">Baixar a beta e o checksum ↗</a></p></div>
-  <video controls playsinline preload="none" poster="quadro-android.png" aria-label="Umbrael executa uma ação local e confirma o encaminhamento ao navegador"><source src="Umbrael-13.0.0-beta02-Android-15.webm" type="video/webm"><a href="Umbrael-13.0.0-beta02-Android-15.webm">Abrir gravação</a></video>
-</section>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11111a" />
+    <meta
+      name="description"
+      content="Experimente comandos em português e veja a confirmação do assistente Umbrael para Android."
+    />
+    <title>Umbrael · Comandos para Android</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="umbrael.css" />
+    <script type="module" src="umbrael.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="top">
+      <div class="frame top-inner">
+        <a class="logo" href="./"
+          ><span class="eclipse" aria-hidden="true"></span> Umbrael</a
+        >
+        <nav aria-label="Navegação">
+          <a href="#comandos">Comandos</a><a href="#gravacao">Android</a
+          ><a href="https://github.com/Broken157/Umbrael">Código ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" class="frame">
+      <div class="workspace" id="comandos">
+        <div class="introduction">
+          <h1>Comandos locais,<br />em português.</h1>
+          <p>
+            O Umbrael é um assistente Android ativado por toque. Ele interpreta
+            comandos e pede confirmação antes de encaminhar uma pesquisa ou
+            abrir outro app.
+          </p>
+        </div>
+        <section class="console" aria-labelledby="command-title">
+          <div class="console-head">
+            <h2 id="command-title">Painel de comandos</h2>
+            <span>Simulação web</span>
+          </div>
+          <form id="command-form" autocomplete="off">
+            <label class="visually-hidden" for="command">Comando</label>
+            <span class="prompt" aria-hidden="true">›</span
+            ><input
+              id="command"
+              maxlength="240"
+              required
+              value="bateria"
+              placeholder="Ex.: bateria"
+              spellcheck="false"
+            />
+            <button class="primary" type="submit">
+              Executar <span aria-hidden="true">↵</span>
+            </button>
+          </form>
+          <div id="feedback" class="feedback" aria-live="polite">
+            <dl class="trace">
+              <div>
+                <dt>Entrada</dt>
+                <dd id="sent">—</dd>
+              </div>
+              <div>
+                <dt>Interpretação</dt>
+                <dd id="action">—</dd>
+              </div>
+              <div>
+                <dt>Estado</dt>
+                <dd id="state">—</dd>
+              </div>
+            </dl>
+            <div class="result" id="result">
+              <div class="result-label" id="result-label">Resposta</div>
+              <p class="value" id="value"></p>
+              <p id="note" class="note"></p>
+              <div id="confirm-actions" class="buttons" hidden>
+                <button id="cancel" class="secondary" type="button">
+                  Cancelar</button
+                ><button id="confirm" class="primary" type="button">
+                  Simular abertura
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="console-foot">
+            <p>
+              Sem acesso ao microfone ou ao Android. O histórico desta sessão
+              fica nesta página.
+            </p>
+            <button id="clear" class="text-button" type="button">
+              Limpar sessão
+            </button>
+          </div>
+          <details class="history">
+            <summary>
+              Histórico da sessão <span id="history-count"></span>
+            </summary>
+            <ol id="history"></ol>
+          </details>
+        </section>
+        <aside class="library" aria-labelledby="library-heading">
+          <h2 id="library-heading">Biblioteca de comandos</h2>
+          <div id="examples"></div>
+        </aside>
+      </div>
+      <section class="recording" id="gravacao" aria-labelledby="android-title">
+        <div class="recording-copy">
+          <h2 id="android-title">Umbrael no Android</h2>
+          <p>
+            Veja a beta em funcionamento no emulador Android 15. A gravação
+            mostra uma consulta de bateria e a confirmação de uma pesquisa antes
+            de abrir o Chrome.
+          </p>
+          <dl class="device-facts">
+            <div>
+              <dt>Versão</dt>
+              <dd>13.0.0-beta02</dd>
+            </div>
+            <div>
+              <dt>Ambiente</dt>
+              <dd>Android 15 · Medium Phone</dd>
+            </div>
+          </dl>
+          <a
+            class="secondary download"
+            href="https://github.com/Broken157/Umbrael/releases/tag/v13.0.0-beta02"
+            >Baixar beta e checksum ↗</a
+          >
+          <details id="privacidade">
+            <summary>Voz, privacidade e permissões</summary>
+            <p>
+              No aplicativo, o painel digitado interpreta o comando localmente e
+              funciona sem microfone ou sobreposição. A voz começa por toque e
+              usa o serviço de reconhecimento disponível no Android, que pode
+              depender da conexão. O fluxo web desta página mantém apenas o
+              estado temporário da aba e não abre outros aplicativos.
+            </p>
+            <a
+              href="https://github.com/Broken157/Umbrael/blob/main/PRIVACY_POLICY.md"
+              >Política de privacidade ↗</a
+            >
+          </details>
+        </div>
+        <figure class="device">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="quadro-android.png"
+            aria-label="Gravação do Umbrael beta no emulador Android 15"
+          >
+            <source
+              src="Umbrael-13.0.0-beta02-Android-15.webm"
+              type="video/webm"
+            />
+            <a href="Umbrael-13.0.0-beta02-Android-15.webm">Abrir gravação</a>
+          </video>
+          <figcaption>Gravação da beta 13.0.0-beta02</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="frame footer">
+      <span>Umbrael · Android e Kotlin</span
+      ><a href="../portfolio/#umbrael">Voltar ao portfólio ↗</a>
+    </footer>
+  </body>
 </html>

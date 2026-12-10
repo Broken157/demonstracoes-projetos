@@ -18,10 +18,10 @@ Coleção de visualizações de Diogo Mascarenhas. Cada projeto tem um endereço
 | LightNovel | [Abrir](https://broken157.github.io/demonstracoes-projetos/lightnovel/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/lightnovel.png) | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/lightnovel) |
 | Artify | [Abrir](https://broken157.github.io/demonstracoes-projetos/artify/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/artify.png) | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/artify) |
 
-O painel Queizy mostra agregados exportados da base de teste. O Estúdio de Eventos, a Academia Swift, o Mural de Notas, a Mesa de Xadrez e o Placar de Tênis funcionam diretamente no navegador. O estudo do Palco usa uma captura com dados fictícios.
+O Queizy permite conferir os itens e o total de cada pedido com dados da base acadêmica. O Umbrael oferece um painel de comandos e uma gravação da beta Android. O Estúdio de Eventos, a Academia Swift, o Mural de Notas, a Mesa de Xadrez e o Placar de Tênis funcionam diretamente no navegador. O estudo do Palco usa uma captura com dados fictícios.
 
 Para abrir a coleção localmente, execute `python -m http.server 8080 --bind 127.0.0.1` nesta pasta e acesse `http://localhost:8080/`.
 
-As referências e decisões dos cinco sites estão em [Pesquisa e decisões de produto](RESEARCH.md). Execute os testes JavaScript com `node --test tests/experiencias.test.mjs`.
+As referências e decisões dos projetos estão em [Pesquisa e decisões de produto](RESEARCH.md). Execute os testes JavaScript com `node --test`.
 
 [Gravação do Umbrael no Android 15](https://broken157.github.io/demonstracoes-projetos/umbrael/#gravacao).

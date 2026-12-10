@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "date": "2026-04-10",
+    "payment": "cartao",
+    "closed": true,
+    "total": 4410,
+    "items": [
+      {
+        "product": "Refrigerante 2L",
+        "category": "Bebidas",
+        "units": 2,
+        "total": 1980
+      },
+      {
+        "product": "Arroz 5kg",
+        "category": "Mercearia",
+        "units": 1,
+        "total": 2450
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "date": "2026-04-11",
+    "payment": "pix",
+    "closed": true,
+    "total": 3320,
+    "items": [
+      {
+        "product": "Feijão 1kg",
+        "category": "Mercearia",
+        "units": 4,
+        "total": 3320
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "date": "2026-04-12",
+    "payment": "dinheiro",
+    "closed": true,
+    "total": 1980,
+    "items": [
+      {
+        "product": "Refrigerante 2L",
+        "category": "Bebidas",
+        "units": 2,
+        "total": 1980
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "date": "2026-05-11",
+    "payment": "pix",
+    "closed": true,
+    "total": 3850,
+    "items": [
+      {
+        "product": "Refrigerante 2L",
+        "category": "Bebidas",
+        "units": 1,
+        "total": 1950
+      },
+      {
+        "product": "Arroz 5kg",
+        "category": "Mercearia",
+        "units": 2,
+        "total": 1900
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "date": "2026-05-20",
+    "payment": "cartao",
+    "closed": true,
+    "total": 5870,
+    "items": [
+      {
+        "product": "Arroz 5kg",
+        "category": "Mercearia",
+        "units": 3,
+        "total": 2850
+      },
+      {
+        "product": "Detergente 500ml",
+        "category": "Limpeza",
+        "units": 2,
+        "total": 3020
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "date": "2026-06-03",
+    "payment": "pix",
+    "closed": true,
+    "total": 2490,
+    "items": [
+      {
+        "product": "Refrigerante 2L",
+        "category": "Bebidas",
+        "units": 1,
+        "total": 2490
+      }
+    ]
+  },
+  {
+    "id": 104,
+    "date": "2026-06-07",
+    "payment": "cartao",
+    "closed": true,
+    "total": 5860,
+    "items": [
+      {
+        "product": "Arroz 5kg",
+        "category": "Mercearia",
+        "units": 2,
+        "total": 2100
+      },
+      {
+        "product": "Detergente 500ml",
+        "category": "Limpeza",
+        "units": 2,
+        "total": 3760
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "date": "2026-06-20",
+    "payment": "pix",
+    "closed": false,
+    "total": 9990,
+    "items": [
+      {
+        "product": "Arroz 5kg",
+        "category": "Mercearia",
+        "units": 1,
+        "total": 1050
+      }
+    ]
+  }
+]

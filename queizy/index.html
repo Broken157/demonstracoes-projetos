@@ -1,21 +1,187 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Queizy · Demonstrações</title>
-<meta name="description" content="Explore vendas, tíquete médio e diferenças de conciliação em um banco de uma loja de exemplo.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Queizy</span></nav>
-<section class="intro"><h1>Queizy</h1><p>Explore vendas, tíquete médio e diferenças de conciliação em um banco de uma loja de exemplo.</p></section>
-<div class="workbench" data-demo="queizy"><section class="panel"><h2>Filtro de vendas</h2><label>Mês<select id="month"></select></label><dl id="sales"></dl><p class="caption">As visões contam apenas compras finalizadas nos indicadores de vendas. Os totais do cabeçalho e dos itens são conciliados.</p></section><section class="panel result"><h2>Itens por categoria</h2><div id="sales-chart"></div><table><thead><tr><th>Categoria</th><th>Unidades</th><th>Total</th></tr></thead><tbody id="sales-rows"></tbody></table><p class="caption">Agregados exportados do banco de exemplo.</p></section></div>
-<footer><span>MySQL · Modelagem relacional</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/Banco%20de%20Dados%20-%20Queizy">Código e documentação ↗</a></footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Acompanhe vendas e confira os itens por pedido na base acadêmica Queizy."
+    />
+    <meta name="theme-color" content="#f5f6fa" />
+    <title>Queizy · Visão de vendas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="painel.css" />
+    <script type="module" src="painel.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <div class="shell">
+      <aside class="rail">
+        <a class="logo" href="./" aria-label="Queizy, início"
+          ><span class="mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          >Queizy</a
+        >
+        <nav aria-label="Áreas do painel">
+          <button type="button" data-view="overview" aria-current="page">
+            <span aria-hidden="true">▥</span> Visão geral
+          </button>
+          <button type="button" data-view="orders">
+            <span aria-hidden="true">▤</span> Pedidos
+          </button>
+          <button type="button" data-view="audit">
+            <span aria-hidden="true">⇄</span> Conciliação
+          </button>
+        </nav>
+        <div class="rail-foot">
+          <p><i></i> Base acadêmica</p>
+          <a href="../portfolio/#queizy">Portfólio ↗</a>
+        </div>
+      </aside>
+      <main id="conteudo">
+        <header class="heading">
+          <div>
+            <h1 id="title">Visão de vendas</h1>
+            <p id="subtitle">
+              Receita, pedidos e conciliação de uma loja de exemplo.
+            </p>
+          </div>
+          <div class="controls">
+            <label
+              >Período<select id="period">
+                <option value="">Abril – junho de 2026</option>
+              </select></label
+            ><button id="export" type="button" class="primary">
+              <span aria-hidden="true">↓</span> Exportar CSV
+            </button>
+          </div>
+        </header>
+        <p id="error" role="alert" hidden>
+          O painel não conseguiu carregar a base de exemplo. Recarregue a
+          página.
+        </p>
+        <section id="overview" aria-labelledby="indicators">
+          <h2 id="indicators" class="visually-hidden">Indicadores</h2>
+          <dl class="metrics" id="metrics"></dl>
+          <div class="analysis">
+            <section aria-labelledby="trend">
+              <div class="section-heading">
+                <h2 id="trend">Receita por mês</h2>
+                <span>Compras finalizadas</span>
+              </div>
+              <div class="plot" id="chart"></div>
+            </section>
+            <section class="categories" aria-labelledby="categories">
+              <div class="section-heading">
+                <h2 id="categories">Categorias</h2>
+                <span>Valor dos itens</span>
+              </div>
+              <ol id="category-list"></ol>
+            </section>
+          </div>
+        </section>
+        <section class="ledger" aria-labelledby="ledger-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="ledger-title">Pedidos do período</h2>
+              <p id="ledger-help">Abra um pedido para conferir os itens.</p>
+            </div>
+            <div class="table-filters">
+              <label class="search"
+                ><span class="visually-hidden">Buscar pedido ou produto</span
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Buscar pedido ou produto"
+              /></label>
+              <label
+                ><span class="visually-hidden">Pagamento</span
+                ><select id="payment">
+                  <option value="">Pagamento</option>
+                </select></label
+              >
+              <label
+                ><span class="visually-hidden">Situação</span
+                ><select id="status">
+                  <option value="">Situação</option>
+                  <option value="closed">Finalizados</option>
+                  <option value="open">Em aberto</option>
+                  <option value="different">Com diferença</option>
+                </select></label
+              >
+            </div>
+          </div>
+          <p id="active-category" class="category-filter" hidden></p>
+          <div
+            class="table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Tabela de pedidos"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pedido</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Pagamento</th>
+                  <th scope="col" class="number">Registrado</th>
+                  <th scope="col" class="number">Total dos itens</th>
+                  <th scope="col" class="number">Diferença</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="row-count" role="status" class="row-count"></p>
+        </section>
+        <footer>
+          <details>
+            <summary>Como os números são calculados</summary>
+            <p>
+              A receita e o tíquete usam o valor registrado das compras
+              finalizadas. As categorias somam os itens. A diferença é o valor
+              registrado menos a soma dos itens. Pedidos em aberto aparecem no
+              histórico e ficam fora dos indicadores e da revisão de
+              divergências.
+            </p>
+          </details>
+          <a
+            href="https://github.com/Broken157/Projetos-Escolares/tree/main/Banco%20de%20Dados%20-%20Queizy"
+            >SQL e dados de teste ↗</a
+          >
+        </footer>
+      </main>
+    </div>
+    <dialog id="order" aria-labelledby="order-title">
+      <div class="detail">
+        <header>
+          <h2 id="order-title">Pedido</h2>
+          <button id="close-order" type="button" class="secondary" autofocus>
+            Fechar
+          </button>
+        </header>
+        <p id="order-meta"></p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col" class="number">Qtd.</th>
+              <th scope="col" class="number">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="items"></tbody>
+        </table>
+        <dl id="totals"></dl>
+        <div id="review-area" hidden>
+          <label
+            ><input id="reviewed" type="checkbox" /> Marcar como revisado neste
+            navegador</label
+          >
+          <p>A revisão mantém o valor original e a diferença visíveis.</p>
+        </div>
+      </div>
+    </dialog>
+  </body>
 </html>
