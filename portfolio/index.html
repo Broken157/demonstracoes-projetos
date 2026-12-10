@@ -32,7 +32,7 @@
           <p class="hero-role">Desenvolvedor Júnior<span>Automação e IA Aplicada</span></p>
           <p class="hero-intro">Desenvolvo backends, integro sistemas e crio automações para reduzir trabalho manual.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projetos">Explorar projetos</a>
+            <a class="button button-primary" href="#experiencias">Explorar projetos</a>
             <a class="button button-outline mobile-cv" href="Diogo-Mascarenhas-Curriculo.pdf" download>Currículo PDF</a>
           </div>
         </div>
@@ -52,6 +52,17 @@
         </figure>
       </div>
     </section>
+        <section class="experience-section" id="experiencias" aria-labelledby="experiencias-titulo">
+      <div class="container">
+        <div class="experience-heading"><div><h2 id="experiencias-titulo">Experiências</h2><p>Abra o projeto e teste um fluxo por conta própria.</p></div><a href="../">Todas as demonstrações</a></div>
+        <div class="experience-rail">
+          <a class="experience-link experience-palco" href="https://broken157.github.io/palco-demo/"><strong>Palco</strong><span>Acompanhe candidaturas, retiradas e a regra que preserva o histórico.</span></a>
+          <a class="experience-link experience-umbrael" href="https://broken157.github.io/umbrael-demo/"><strong>Umbrael</strong><span>Teste comandos dentro de um painel Android interativo.</span></a>
+          <a class="experience-link experience-pai" href="https://broken157.github.io/pai-demo/"><strong>Personal AI Infrastructure</strong><span>Investigue uma entrega incompleta e confira o resultado da correção.</span></a>
+          <a class="experience-link experience-artify" href="https://broken157.github.io/artify-demo/"><strong>Artify</strong><span>Explore o caminho entre a identidade da equipe e o produto.</span></a>
+        </div>
+      </div>
+    </section>
     <section class="projects-section" id="projetos" aria-labelledby="projetos-titulo">
       <div class="container">
         <div class="section-heading">
@@ -69,6 +80,10 @@
             <button type="button" data-filter="Programação" aria-pressed="false">Programação</button>
             <button type="button" data-filter="Criativo" aria-pressed="false">Criativo</button>
           </div>
+        </div>
+        <div class="project-search" hidden>
+          <label for="project-search">Buscar projetos</label>
+          <div class="search-controls"><input id="project-search" type="search" placeholder="Nome, tecnologia ou área" spellcheck="false" autocomplete="off"><button type="button" data-clear class="button button-outline" hidden>Limpar</button></div>
         </div>
         <p id="projeto-status" class="visually-hidden" role="status"></p>
         <div class="project-explorer">
@@ -91,15 +106,17 @@
             </div>
           </div>
           <div class="project-panels">
+            <p class="project-empty" id="projetos-vazio" hidden>Nenhum projeto encontrado. Tente outro termo ou selecione Todos.</p>
             <article class="project" id="palco" aria-labelledby="palco-titulo">
               <header class="project-heading">
                 <div><p class="project-type">Estudo de caso</p><h3 id="palco-titulo">Palco</h3></div>
                 <div class="project-actions">
-                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/palco/">Abrir demonstração</a>
+                  <a class="button button-primary" href="https://broken157.github.io/palco-demo/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/projetoPJI/tree/main/docs/estudo-candidatura">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
-              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/palco/" aria-label="Abrir demonstração de Palco">
+              <a class="project-preview" href="https://broken157.github.io/palco-demo/" aria-label="Abrir demonstração de Palco">
                 <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/palco.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Palco">
               </a>
               <div class="project-body">
@@ -113,11 +130,12 @@
               <header class="project-heading">
                 <div><p class="project-type">Demonstração com dados fictícios</p><h3 id="pai-titulo">Personal AI Infrastructure</h3></div>
                 <div class="project-actions">
-                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/pai/">Abrir demonstração</a>
+                  <a class="button button-primary" href="https://broken157.github.io/pai-demo/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/pai">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
-              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/pai/" aria-label="Abrir demonstração de Personal AI Infrastructure">
+              <a class="project-preview" href="https://broken157.github.io/pai-demo/" aria-label="Abrir demonstração de Personal AI Infrastructure">
                 <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/pai.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Personal AI Infrastructure">
               </a>
               <div class="project-body">
@@ -131,11 +149,12 @@
               <header class="project-heading">
                 <div><p class="project-type">Simulação web e gravação no Android</p><h3 id="umbrael-titulo">Umbrael</h3></div>
                 <div class="project-actions">
-                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/umbrael/">Abrir demonstração</a>
+                  <a class="button button-primary" href="https://broken157.github.io/umbrael-demo/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Umbrael">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
-              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/umbrael/" aria-label="Abrir demonstração de Umbrael">
+              <a class="project-preview" href="https://broken157.github.io/umbrael-demo/" aria-label="Abrir demonstração de Umbrael">
                 <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/umbrael.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Umbrael">
               </a>
               <div class="project-body">
@@ -149,11 +168,12 @@
               <header class="project-heading">
                 <div><p class="project-type">Percurso institucional</p><h3 id="artify-titulo">Artify</h3></div>
                 <div class="project-actions">
-                  <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/artify/">Abrir demonstração</a>
+                  <a class="button button-primary" href="https://broken157.github.io/artify-demo/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/artify">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
-              <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/artify/" aria-label="Abrir demonstração de Artify">
+              <a class="project-preview" href="https://broken157.github.io/artify-demo/" aria-label="Abrir demonstração de Artify">
                 <img src="https://broken157.github.io/demonstracoes-projetos/visualizacoes/artify.png" width="1440" height="900" loading="lazy" decoding="async" alt="Captura da demonstração de Artify">
               </a>
               <div class="project-body">
@@ -169,6 +189,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/simulador-locacao/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/LocacaoEvento-SpringBoot/LocacaoEvento">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/simulador-locacao/" aria-label="Abrir demonstração de Simulador de locação">
@@ -187,6 +208,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/queizy/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/Banco%20de%20Dados%20-%20Queizy">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/queizy/" aria-label="Abrir demonstração de Queizy">
@@ -204,6 +226,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/swift/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projeto-POO-swift">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/swift/" aria-label="Abrir demonstração de Academia em Swift">
@@ -221,6 +244,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/aluguel-carros/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/aluguelDeCarros">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/aluguel-carros/" aria-label="Abrir demonstração de Aluguel de carros">
@@ -238,6 +262,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/calculadora-java/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/Calculadora%20Basica%20em%20Java">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/calculadora-java/" aria-label="Abrir demonstração de Calculadora Java">
@@ -255,6 +280,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/post-it/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/postit">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/post-it/" aria-label="Abrir demonstração de Post-it">
@@ -272,6 +298,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/xadrez/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/xadrez-tenis/xadrez">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/xadrez/" aria-label="Abrir demonstração de Xadrez">
@@ -289,6 +316,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/tenis/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/Projetos-Escolares/tree/main/xadrez-tenis/tenis">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/tenis/" aria-label="Abrir demonstração de Tênis">
@@ -306,6 +334,7 @@
                 <div class="project-actions">
                   <a class="button button-primary" href="https://broken157.github.io/demonstracoes-projetos/lightnovel/">Abrir demonstração</a>
                   <a class="button button-outline" href="https://github.com/Broken157/demonstracoes-projetos/tree/main/lightnovel">Ver no GitHub</a>
+                  <button class="button share-button" type="button" data-share hidden>Copiar link</button>
                 </div>
               </header>
               <a class="project-preview" href="https://broken157.github.io/demonstracoes-projetos/lightnovel/" aria-label="Abrir demonstração de LightNovel">
