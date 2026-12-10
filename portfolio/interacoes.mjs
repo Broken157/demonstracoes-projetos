@@ -107,7 +107,19 @@ function palco(root, status) {
     send.setAttribute('aria-disabled', 'true');
     runStage(reducedMotion.matches ? layers.length - 1 : 0);
   }, 'palco-simulate');
-  root.append(label, stack, send, signal, panel);
+  const design = element('details', '', 'palco-figma');
+  design.append(element('summary', 'Comparar Figma e interface implementada'));
+  design.addEventListener('toggle', async () => {
+    if (!design.open || design.hasAttribute('data-mounted')) return;
+    design.setAttribute('data-mounted', '');
+    try {
+      const { compareDesign } = await import('./explorar.mjs?v=experiencias');
+      compareDesign(design);
+    } catch {
+      design.append(element('p', 'A comparação está indisponível nesta visita.'));
+    }
+  });
+  root.append(label, stack, send, signal, panel, design);
   setSpread();
   inspect(0);
 }
@@ -122,8 +134,10 @@ function pai(root, status) {
     verificacao: ['Verificação', [87, 51], [50, 88], 'Confere a resposta à consulta ou revisa a proposta antes de qualquer publicação.']
   };
   const scenarios = [
-    { name: 'Consultar estado', branch: 'ferramentas' },
-    { name: 'Preparar publicação', branch: 'aprovacao' }
+    { name: 'Consultar estado', branch: 'ferramentas', condition: 'Fonte disponível', stop: 'contexto',
+      message: 'A fonte está indisponível. A consulta para em Contexto até haver evidência.' },
+    { name: 'Preparar publicação', branch: 'aprovacao', condition: 'Aprovação concedida', stop: 'aprovacao',
+      message: 'A proposta pode ser preparada. A publicação aguarda autorização.' }
   ];
   const connections = [
     ['pedido', 'contexto'], ['contexto', 'agente'],
@@ -193,13 +207,32 @@ function pai(root, status) {
     board.append(control);
   }
 
+  const condition = element('input');
+  condition.type = 'checkbox';
+  const conditionName = element('span');
+  const conditionControl = element('label', '', 'pai-condition');
+  conditionControl.append(condition, conditionName);
+  const allowed = scenarios.map(() => true);
+  let selectedScenario = 0;
+  condition.addEventListener('change', () => {
+    allowed[selectedScenario] = condition.checked;
+    show(selectedScenario);
+  });
+
   function show(index) {
-    const { branch } = scenarios[index];
+    selectedScenario = index;
+    const { branch, stop, message } = scenarios[index];
+    const blocked = !allowed[index];
     const route = ['pedido', 'contexto', 'agente', branch, 'verificacao'];
+    if (blocked) route.splice(route.indexOf(stop) + 1);
+    condition.checked = !blocked;
+    conditionName.textContent = scenarios[index].condition;
     graph.dataset.scenario = branch;
+    graph.toggleAttribute('data-bloqueado', blocked);
     for (const [id, control] of controlsByNode) {
       const step = route.indexOf(id);
       control.classList.toggle('on-route', step !== -1);
+      control.toggleAttribute('data-parada', blocked && id === stop);
       control.style.setProperty('--step-delay', Math.max(0, step * 115 - 40) + 'ms');
       control.setAttribute('aria-label', nodes[id][0] + (step !== -1 ? ' · etapa ' + (step + 1) + ' do trajeto' : ' · fora deste trajeto'));
     }
@@ -212,12 +245,12 @@ function pai(root, status) {
         group.style.setProperty('--step-delay', Math.max(0, step * 115) + 'ms');
       }
     }
-    trace.textContent = 'Trajeto: ' + route.map(id => nodes[id][0]).join(' → ');
-    describe(branch);
+    trace.textContent = route.map(id => nodes[id][0]).join(' → ') + (blocked ? ' · ' + message : '');
+    describe(blocked ? stop : branch);
   }
 
   graph.append(board);
-  root.append(choices(scenarios.map(scenario => scenario.name), show), graph, trace, detail);
+  root.append(choices(scenarios.map(scenario => scenario.name), show), conditionControl, graph, trace, detail);
   show(0);
 }
 
@@ -473,6 +506,8 @@ async function mount(project) {
   details.append(element('summary', 'Ver captura da demonstração'));
   preview.before(details);
   details.append(preview);
+  sample.dataset.ready = '';
+  project.dispatchEvent(new Event('portfolio:interacao-pronta'));
 }
 
 const projects = $$('.project').filter(project => Object.hasOwn(interactions, project.id));

@@ -17,6 +17,26 @@
     const choice = choices.find((item) => item.dataset.project === panel.id);
     return [panel.id, normalize(choice.textContent + " " + panel.querySelector(".project-body").textContent)];
   }));
+  const skillStrip = document.querySelector(".skill-strip");
+  const skillButtons = [...skillStrip.querySelectorAll("[data-skill]")];
+  const clearSkill = skillStrip.querySelector("[data-skill-clear]");
+  const evidence = skillStrip.querySelector(".skill-evidence");
+  const task = skillStrip.querySelector("#skill-task");
+  const proof = {
+    Backend: {
+      palco: "Siga uma candidatura pelos passos de interface, API e banco.",
+      "simulador-locacao": "Compare o orçamento com as regras de capacidade e preço do Estúdio de Eventos."
+    },
+    "Automação": {
+      pai: "Interrompa uma consulta sem fonte e veja onde a rede do PAI para.",
+      umbrael: "Compare um comando local com outro que depende de confirmação no Android."
+    },
+    Dados: {
+      queizy: "Compare o valor registrado com a soma dos itens no Queizy.",
+      "simulador-locacao": "Mude o público e o espaço para observar o impacto na estimativa."
+    }
+  };
+  let skill = "";
   let active;
   let filter = "Destaques";
   let clipboardGeneration = 0;
@@ -26,9 +46,15 @@
     clipboardGeneration += 1;
     choices.forEach((button) => button.setAttribute("aria-pressed", String(button === choice)));
     panels.forEach((panel) => { panel.hidden = panel.id !== choice?.dataset.project; });
+    const action = proof[skill]?.[choice?.dataset.project];
+    evidence.hidden = !action;
+    task.textContent = action ?? "";
+    clearSkill.hidden = !skill;
+    skillButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.skill === skill)));
   }
 
   function matches(choice) {
+    if (skill && !Object.hasOwn(proof[skill], choice.dataset.project)) return false;
     if (filter === "Destaques") return choice.hasAttribute("data-featured");
     if (filter === "Atualizados") return choice.hasAttribute("data-updated");
     return filter === "Todos" || choice.dataset.category === filter;
@@ -61,20 +87,62 @@
     const choice = choices.find((button) => button.dataset.project === id);
     if (!choice) return false;
     search.value = "";
+    if (skill && !Object.hasOwn(proof[skill], id)) skill = "";
     if (!matches(choice)) filter = "Todos";
     apply(choice, false);
     if (activate) sendProject(choice);
     return true;
   }
 
+  function openInteraction(id, challenge = false) {
+    const project = document.getElementById(id);
+    if (!project) return;
+    const focus = () => {
+      const interaction = project.querySelector(".project-mini");
+      if (project.hidden || !interaction) return;
+      const workshop = challenge && interaction.querySelector(".lanterna-oficina");
+      if (workshop) workshop.open = true;
+      const target = workshop ? workshop.querySelector("summary") : interaction.querySelector("h4");
+      if (!workshop) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    };
+    if (project.querySelector(".project-mini[data-ready]")) focus();
+    else project.addEventListener("portfolio:interacao-pronta", focus, { once: true });
+  }
+
+  skillStrip.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.hasAttribute("data-open-evidence")) {
+      if (active) openInteraction(active.dataset.project);
+      return;
+    }
+    skill = button.dataset.skill === skill ? "" : button.dataset.skill ?? "";
+    filter = "Todos";
+    search.value = "";
+    const firstMatch = skill && choices.find(choice => choice.dataset.project === Object.keys(proof[skill])[0]);
+    apply(firstMatch || active);
+  });
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-challenge], a[data-ir-ficha]");
+    if (!link || location.protocol === "file:" || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    if (selectFromHash(true)) openInteraction(link.hash.slice(1), link.hasAttribute("data-challenge"));
+  });
+
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
+    skill = "";
     filter = button.dataset.filter;
     apply();
   });
 
   document.querySelector("[data-show-updated]")?.addEventListener("click", () => {
+    skill = "";
     filter = "Atualizados";
     search.value = "";
     apply();
@@ -130,6 +198,7 @@
   indexColumn.hidden = false;
   searchGroup.hidden = false;
   filters.hidden = false;
+  skillStrip.hidden = false;
   explorer.querySelectorAll("[data-share]").forEach((button) => { button.hidden = false; });
 
   const tiltAllowed = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");

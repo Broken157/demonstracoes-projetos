@@ -10,11 +10,13 @@
   <meta property="og:type" content="website">
   <title>Diogo Mascarenhas | Automação e IA Aplicada</title>
   <link rel="stylesheet" href="styles.css?v=fios-palco">
-  <script src="portfolio.js?v=fios-palco" defer></script>
+  <script src="portfolio.js?v=experiencias" defer></script>
   <script src="trama.js?v=fios-palco" defer></script>
   <script src="fios.js?v=fios-palco" defer></script>
   <link rel="stylesheet" href="interacoes.css?v=lanterna">
-  <script type="module" src="interacoes.mjs?v=lanterna"></script>
+  <script type="module" src="interacoes.mjs?v=experiencias"></script>
+  <link rel="stylesheet" href="explorar.css?v=experiencias">
+  <script type="module" src="explorar.mjs?v=experiencias"></script>
 </head>
 <body>
   <div class="landscape" aria-hidden="true"></div><canvas class="thread-field" id="campo-da-trama" aria-hidden="true"></canvas>
@@ -77,6 +79,14 @@
           <a class="experience-link experience-pai" href="https://broken157.github.io/pai-demo/"><strong>Personal AI Infrastructure</strong><span>Escolha um cenário e acompanhe a rede de agentes e ferramentas.</span></a>
           <a class="experience-link experience-artify" href="https://broken157.github.io/artify-demo/"><strong>Artify</strong><span>Navegue pelo site institucional da equipe e siga para o Palco.</span></a>
         </div>
+        <div class="challenge-panel" aria-labelledby="desafios-titulo">
+          <h3 id="desafios-titulo">Desafios rápidos</h3>
+          <div class="challenge-grid">
+            <a href="#xadrez" data-challenge><strong>Mate em um</strong><span>Encontre o lance decisivo das brancas.</span></a>
+            <a href="#tenis" data-challenge><strong>De 40–40 ao game</strong><span>Teste a vantagem no placar de tênis.</span></a>
+            <a href="#lightnovel" data-challenge><strong>Encontre o horário certo</strong><span>Reveja uma cena de exemplo na oficina de continuidade.</span></a>
+          </div>
+        </div>
       </div>
     </section>
     <section class="projects-section" data-scene="3" id="projetos" aria-labelledby="projetos-titulo">
@@ -101,6 +111,19 @@
         <div class="project-search" hidden>
           <label for="project-search">Buscar projetos</label>
           <div class="search-controls"><input id="project-search" type="search" placeholder="Nome, tecnologia ou área" spellcheck="false" autocomplete="off"><button type="button" data-clear class="button button-outline" hidden>Limpar</button></div>
+        </div>
+        <div class="skill-strip" hidden>
+          <div role="group" aria-label="Filtrar por habilidade">
+            <span>Veja uma habilidade em ação</span>
+            <button type="button" data-skill="Backend" aria-pressed="false">Backend</button>
+            <button type="button" data-skill="Automação" aria-pressed="false">Automação</button>
+            <button type="button" data-skill="Dados" aria-pressed="false">Dados</button>
+            <button type="button" data-skill-clear hidden>Limpar habilidade</button>
+          </div>
+          <div class="skill-evidence" hidden>
+            <p id="skill-task" aria-live="polite"></p>
+            <button type="button" data-open-evidence>Testar na ficha</button>
+          </div>
         </div>
         <p id="projeto-status" class="visually-hidden" role="status"></p>
         <div class="project-explorer">
@@ -405,6 +428,10 @@
       <div class="container creative-inner">
         <h2 id="criativo-titulo">Lado criativo</h2>
         <div class="creative-links"><p>Também escrevo ficção. A escultura da abertura nasceu da ideia de <em>Trama</em> na novel que estou criando. Inventar um universo me faz pensar em regras, exceções e em como as partes se conectam. É uma curiosidade que também levo para o código.</p><a href="https://lightnovel-hub-diogo.mascarenhasde9.chatgpt.site">Acessar LightNovel Hub</a><small>O hub exige acesso concedido.</small></div>
+        <details class="vale-painel" id="vale-da-trama">
+          <summary>Explorar o Vale da Trama</summary>
+          <div class="vale-revela"></div>
+        </details>
       </div>
     </section>
     <section class="contact-section" id="contato" aria-labelledby="contato-titulo">
