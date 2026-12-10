@@ -4,6 +4,17 @@
   if (!context) return;
 
   const controls = document.querySelector(".scene-controls");
+  const threadControls = document.querySelector(".thread-controls");
+  const grips = [
+    { row: 4, column: 38, rest: [.23, .29], open: [.17, .18] },
+    { row: 22, column: 154, rest: [.76, .31], open: [.80, .17] },
+    { row: 11, column: 15, rest: [.73, .72], open: [.80, .84] }
+  ].map((grip, index) => ({
+    ...grip,
+    button: threadControls.children[index],
+    point: [...grip.rest],
+    goal: [...grip.rest]
+  }));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const neutral = { pitch: -.31, yaw: .16 };
   const view = { ...neutral };
@@ -26,6 +37,8 @@
   let pixelRatio = 1;
   let animation = 0;
   let drag = null;
+  let pull = null;
+  let suppressClick = null;
 
   for (let column = 0; column < steps; column += 1) {
     const t = column * tau / steps;
@@ -58,6 +71,34 @@
 
   function segment(bucket, a, b) {
     bucket.push(projected[a], projected[a + 1], projected[b], projected[b + 1]);
+  }
+
+  function drawGrips() {
+    for (const [index, grip] of grips.entries()) {
+      const i = (grip.row * steps + grip.column) * 3;
+      const x = projected[i];
+      const y = projected[i + 1];
+      const endX = grip.point[0] * width;
+      const endY = grip.point[1] * height;
+      const bright = index === (pull?.index ?? spectrum);
+      const bow = Math.min(36, Math.hypot(endX - x, endY - y) * .24);
+      grip.button.style.setProperty("--grip-x", grip.point[0] * 100 + "%");
+      grip.button.style.setProperty("--grip-y", grip.point[1] * 100 + "%");
+
+      context.beginPath();
+      context.moveTo(x, y);
+      context.bezierCurveTo(x + (endX - x) * .34, y - bow, endX - (endX - x) * .18, endY - bow, endX, endY);
+      context.lineWidth = bright ? 2 : .9;
+      context.strokeStyle = bright ? "#ffd0a9" : "#d9845d9e";
+      context.shadowBlur = bright ? 13 : 0;
+      context.shadowColor = "#ff9b62";
+      context.stroke();
+      context.beginPath();
+      context.arc(x, y, bright ? 3 : 1.5, 0, tau);
+      context.fillStyle = bright ? "#fff1db" : "#d9845d";
+      context.fill();
+    }
+    context.shadowBlur = 0;
   }
 
   function draw() {
@@ -111,21 +152,35 @@
       context.shadowBlur = index >= levels - 2 ? 7 : 0;
       context.stroke();
     });
+    drawGrips();
   }
 
   function tick() {
     animation = 0;
+    const still = reducedMotion.matches;
     const pitch = target.pitch - view.pitch;
     const yaw = target.yaw - view.yaw;
-    if (Math.abs(pitch) + Math.abs(yaw) < .004 || reducedMotion.matches) {
+    const rotating = !still && Math.abs(pitch) + Math.abs(yaw) >= .004;
+    if (rotating) {
+      view.pitch += pitch * .29;
+      view.yaw += yaw * .29;
+    } else {
       Object.assign(view, target);
-      draw();
-      return;
     }
-    view.pitch += pitch * .29;
-    view.yaw += yaw * .29;
+    let extending = false;
+    for (const grip of grips) {
+      const dx = grip.goal[0] - grip.point[0];
+      const dy = grip.goal[1] - grip.point[1];
+      if (still || grip === pull?.grip || Math.abs(dx) + Math.abs(dy) < .002) {
+        grip.point = [...grip.goal];
+      } else {
+        grip.point[0] += dx * .29;
+        grip.point[1] += dy * .29;
+        extending = true;
+      }
+    }
     draw();
-    animation = requestAnimationFrame(tick);
+    if (rotating || extending) renderSoon();
   }
 
   function renderSoon() {
@@ -178,10 +233,60 @@
     renderSoon();
   });
 
-  canvas.addEventListener("trama:selecionar", (event) => {
-    spectrum = event.detail;
-    target.yaw = neutral.yaw + spectrum * .74;
-    target.pitch = neutral.pitch + spectrum * .21;
+  function clampPoint(value, edge) {
+    return Math.max(edge, Math.min(1 - edge, value));
+  }
+
+  for (const [index, grip] of grips.entries()) {
+    const button = grip.button;
+    button.addEventListener("pointerdown", event => {
+      if (pull || !event.isPrimary || event.button !== 0) return;
+      suppressClick = null;
+      pull = { index, grip, id: event.pointerId, x: event.clientX, y: event.clientY, start: [...grip.point], moved: false };
+      button.setPointerCapture(event.pointerId);
+    });
+    button.addEventListener("pointermove", event => {
+      if (pull?.id !== event.pointerId || pull.grip !== grip) return;
+      const dx = event.clientX - pull.x;
+      const dy = event.clientY - pull.y;
+      if (!pull.moved && Math.hypot(dx, dy) < 10) return;
+      pull.moved = true;
+      button.classList.add("is-pulled");
+      grip.goal = [
+        clampPoint(pull.start[0] + dx / width, (button.offsetWidth / 2 + 5) / width),
+        clampPoint(pull.start[1] + dy / height, (button.offsetHeight / 2 + 5) / height)
+      ];
+      renderSoon();
+    });
+    button.addEventListener("pointerup", event => {
+      if (pull?.id !== event.pointerId || pull.grip !== grip) return;
+      const moved = pull.moved;
+      pull = null;
+      button.classList.remove("is-pulled");
+      if (!moved) return;
+      suppressClick = button;
+      button.dispatchEvent(new CustomEvent("trama:puxado", { bubbles: true, detail: { point: [...grip.goal] } }));
+    });
+    button.addEventListener("lostpointercapture", event => {
+      if (pull?.id !== event.pointerId || pull.grip !== grip) return;
+      grip.goal = pull.start;
+      pull = null;
+      button.classList.remove("is-pulled");
+      renderSoon();
+    });
+    button.addEventListener("click", event => {
+      if (suppressClick !== button || event.detail === 0) return;
+      suppressClick = null;
+      event.stopPropagation();
+    });
+  }
+
+  canvas.addEventListener("trama:selecionar", event => {
+    const { index, point } = event.detail;
+    spectrum = index;
+    grips.forEach((grip, key) => { grip.goal = key === index ? [...(point ?? grip.open)] : [...grip.rest]; });
+    target.yaw = neutral.yaw + index * .70;
+    target.pitch = neutral.pitch + index * .19;
     renderSoon();
   });
   new ResizeObserver(resize).observe(canvas);

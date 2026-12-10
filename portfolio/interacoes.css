@@ -51,8 +51,116 @@
 .project-capture summary { color: var(--muted); cursor: pointer; width: fit-content; font-size: .87rem; }
 .project-capture[open] summary { margin-bottom: .6rem; }
 .experience-shortcuts { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
-.mini-steps { gap: .6rem; }
-.mini-steps button { flex: 1 1 8.6rem; border-radius: .35rem 1.25rem 1.25rem .35rem; }
+.palco-spread {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  color: #e6cfc0;
+  font-weight: 650;
+}
+.palco-spread input { width: 100%; min-height: 2.6rem; accent-color: var(--mini-ink); }
+.palco-stack {
+  display: grid;
+  gap: calc(.28rem + var(--spread, .53) * 1.3rem);
+  position: relative;
+  isolation: isolate;
+  padding: .75rem clamp(.65rem, 3vw, 2rem) 1.05rem 2.25rem;
+  border: 1px solid #62483d;
+  border-radius: .5rem;
+  background:
+    radial-gradient(ellipse at 76% 24%, #4731236e, transparent 70%),
+    radial-gradient(circle, #93705a49 1px, transparent 1.5px) 0 0 / 14px 14px, #14161d;
+}
+.palco-stack::before {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  bottom: 1.5rem;
+  left: 1.08rem;
+  border-left: 1px dashed #be856a;
+  opacity: .74;
+}
+.palco-signal-dot {
+  position: absolute;
+  z-index: 1;
+  top: var(--signal-y, 1.35rem);
+  left: 1.08rem;
+  width: .62rem;
+  height: .62rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff2dc;
+  box-shadow: 0 0 .85rem #ffac75;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .palco-signal-dot { transition: top .34s cubic-bezier(.24, .5, .46, 1); }
+}
+.project-mini .palco-layer {
+  --layer-offset: calc(var(--layer) * (1rem + var(--spread, .53) * 1.45rem));
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: .66rem;
+  width: calc(100% - var(--layer-offset));
+  min-height: 3rem;
+  margin-left: var(--layer-offset);
+  padding: .45rem .65rem .47rem;
+  border: 1px solid #a27a66;
+  border-radius: .4rem;
+  background: linear-gradient(115deg, #342821, #24232a);
+  box-shadow: 0 .28rem 0 #1b171b, 0 .35rem 0 #84604d;
+  text-align: left;
+}
+.palco-layer strong { font-size: .96rem; }
+.palco-layer span { color: #e0bba3; font: .73rem/1.45 var(--mono); }
+.palco-layer::before, .palco-layer::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  pointer-events: none;
+}
+.palco-layer::before {
+  left: calc(-1.17rem - var(--layer-offset));
+  width: calc(1.17rem + var(--layer-offset));
+  border-top: 1px solid #ab745d;
+}
+.palco-layer::after {
+  left: calc(-1.17rem - var(--layer-offset));
+  translate: -50% -50%;
+  width: .52rem;
+  height: .52rem;
+  border-radius: 50%;
+  border: 1px solid #bc8a6d;
+  background: #201c23;
+}
+.project-mini .palco-layer[data-signal="agora"] {
+  border-color: #ffd2a6;
+  box-shadow: 0 .28rem 0 #34231d, 0 .35rem 0 #efaa80, 0 0 1.4rem #ffa56646;
+}
+.palco-layer:is([data-signal="agora"], [data-signal="passou"])::before { border-color: #ffd2ac; }
+.palco-layer:is([data-signal="agora"], [data-signal="passou"])::after {
+  background: #ffd2ac;
+  box-shadow: 0 0 .9rem #ff9d65;
+}
+.palco-inspect {
+  padding: .7rem .9rem;
+  border-left: 2px solid var(--mini-ink);
+  background: #1e1b21;
+  border-radius: 0 .38rem .38rem 0;
+}
+.palco-inspect .mini-display { font-size: 1.2rem; }
+.palco-inspect .mini-status { margin-top: .3rem; }
+.project-mini .palco-simulate { background: #35251f; border-color: #c4805c; color: #ffd2ac; }
+.project-mini .palco-simulate[aria-disabled="true"] { opacity: .66; cursor: default; }
+@media (max-width: 500px) {
+  .palco-spread { grid-template-columns: 1fr; gap: 0; }
+  .project-mini .palco-layer { --layer-offset: calc(var(--layer) * (.4rem + var(--spread, .53) * .7rem)); }
+}
+
 .pai-network {
   --route: #a7f0d6;
   --route-haze: #72f3c954;
@@ -274,5 +382,4 @@
 .mini-keypad button { width: 100%; }
 @media (max-width: 450px) {
   .project-mini button:not(.square) { padding-inline: .5rem; }
-  .mini-steps button { flex-basis: 5.8rem; }
 }

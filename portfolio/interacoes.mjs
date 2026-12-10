@@ -32,29 +32,84 @@ async function loadJSON(path) {
 }
 
 function palco(root, status) {
-  const steps = ['Vaga aberta', 'Candidatura', 'Consulta'];
-  const detail = [
-    ['Festival da cidade · Música', 'A artista confere o escopo da vaga, o cachê e o perfil do contratante.'],
-    ['Portfólio + apresentação', 'Ao confirmar, a interface envia a candidatura. O backend valida a vaga e registra o vínculo com a artista.'],
-    ['Candidatura no painel', 'O painel consulta a candidatura registrada e exibe seu estado.']
+  const layers = [
+    { name: 'Interface', tech: 'React · ficha da vaga',
+      detail: 'A artista consulta a vaga e envia sua candidatura. Participei do design no Figma e da definição desse fluxo nos requisitos funcionais.',
+      signal: 'A interface prepara a candidatura de exemplo.' },
+    { name: 'API', tech: 'Spring Boot · validação',
+      detail: 'O backend recebe a solicitação e aplica as regras da vaga. Desenvolvi o backend, a integração com a interface e os requisitos que orientaram essa validação.',
+      signal: 'A API recebe a solicitação e valida a candidatura.' },
+    { name: 'Banco', tech: 'PostgreSQL · persistência',
+      detail: 'O backend registra o vínculo entre a artista e a vaga. Documentei o fluxo com a equipe, da interface à persistência.',
+      signal: 'Candidatura de exemplo registrada. O vínculo entre artista e vaga ficou visível nesta simulação.' }
   ];
-  const title = heading(detail[0][0]);
-  let sent = false;
-  const send = button('Enviar candidatura de teste', () => {
-    sent = true;
-    step.querySelectorAll('button')[2].click();
-    step.querySelectorAll('button')[2].focus();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stack = element('div', '', 'palco-stack');
+  stack.setAttribute('role', 'group');
+  stack.setAttribute('aria-label', 'Camadas da candidatura');
+  const range = element('input');
+  range.type = 'range';
+  range.min = 0;
+  range.max = 100;
+  range.value = 53;
+  const label = element('label', '', 'palco-spread');
+  label.append(element('span', 'Separar camadas'), range);
+
+  const headingDetail = heading('');
+  const panel = element('div', '', 'palco-inspect');
+  panel.append(headingDetail, status);
+  const signal = statusLine();
+  signal.textContent = 'Simule uma candidatura para acompanhar o percurso.';
+  const layerButtons = layers.map((layer, index) => {
+    const control = button('', () => inspect(index), 'palco-layer');
+    control.append(element('strong', layer.name), element('span', layer.tech));
+    control.style.setProperty('--layer', index);
+    return control;
   });
-  const step = choices(steps, index => {
-    title.textContent = detail[index][0];
-    status.textContent = index === 2 ? (sent ? 'Candidatura de exemplo registrada. Aparece como enviada no painel.' :
-      'Nenhuma candidatura neste cenário. Volte à etapa Candidatura para testar o envio.') : detail[index][1];
-    send.hidden = index !== 1;
-    send.disabled = sent;
-  }, 0, 'mini-steps');
-  send.hidden = true;
-  status.textContent = detail[0][1];
-  root.append(step, title, send, status);
+  const marker = element('span', '', 'palco-signal-dot');
+  marker.setAttribute('aria-hidden', 'true');
+  marker.hidden = true;
+  stack.append(...layerButtons, marker);
+  let currentLayer;
+  function positionSignal() {
+    if (!currentLayer) return;
+    marker.style.setProperty('--signal-y', (currentLayer.offsetTop + currentLayer.offsetHeight / 2) + 'px');
+  }
+  new ResizeObserver(positionSignal).observe(stack);
+  function inspect(index) {
+    headingDetail.textContent = layers[index].name;
+    status.textContent = layers[index].detail;
+    layerButtons.forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
+  }
+  function setSpread() {
+    stack.style.setProperty('--spread', Number(range.value) / 100);
+  }
+  range.addEventListener('input', setSpread);
+
+  function runStage(index) {
+    layerButtons.forEach((control, i) => {
+      control.dataset.signal = i === index ? 'agora' : i < index ? 'passou' : 'pendente';
+    });
+    currentLayer = layerButtons[index];
+    positionSignal();
+    marker.hidden = false;
+    inspect(index);
+    signal.textContent = layers[index].signal;
+    if (index + 1 < layers.length) {
+      setTimeout(() => runStage(index + 1), 460);
+    } else {
+      send.removeAttribute('aria-disabled');
+      send.textContent = 'Repetir simulação';
+    }
+  }
+  const send = button('Simular candidatura', () => {
+    if (send.getAttribute('aria-disabled') === 'true') return;
+    send.setAttribute('aria-disabled', 'true');
+    runStage(reducedMotion.matches ? layers.length - 1 : 0);
+  }, 'palco-simulate');
+  root.append(label, stack, send, signal, panel);
+  setSpread();
+  inspect(0);
 }
 
 function pai(root, status) {
@@ -364,7 +419,7 @@ const game = name => async (root, status) => {
   module[name](root, status);
 };
 const interactions = {
-  palco: ['Da vaga à candidatura', palco],
+  palco: ['Arquitetura da candidatura', palco],
   pai: ['Rede de agentes · simulação', pai],
   umbrael: ['Bancada de comandos · Android', umbrael],
   artify: ['Estudo de direção visual', artify],

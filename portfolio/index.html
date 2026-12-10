@@ -9,12 +9,12 @@
   <meta property="og:description" content="Backend, automação e IA aplicada. Confira meus projetos e baixe meu currículo.">
   <meta property="og:type" content="website">
   <title>Diogo Mascarenhas | Automação e IA Aplicada</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="portfolio.js" defer></script>
-  <script src="trama.js" defer></script>
-  <script src="fios.js" defer></script>
-  <link rel="stylesheet" href="interacoes.css?v=rede-pai">
-  <script type="module" src="interacoes.mjs?v=rede-pai"></script>
+  <link rel="stylesheet" href="styles.css?v=fios-palco">
+  <script src="portfolio.js?v=fios-palco" defer></script>
+  <script src="trama.js?v=fios-palco" defer></script>
+  <script src="fios.js?v=fios-palco" defer></script>
+  <link rel="stylesheet" href="interacoes.css?v=fios-palco">
+  <script type="module" src="interacoes.mjs?v=fios-palco"></script>
 </head>
 <body>
   <div class="landscape" aria-hidden="true"></div><canvas class="thread-field" id="campo-da-trama" aria-hidden="true"></canvas>
@@ -39,28 +39,30 @@
             <a class="button button-primary" href="#experiencias">Explorar projetos</a>
             <a class="button button-outline mobile-cv" href="Diogo-Mascarenhas-Curriculo.pdf" download>Currículo PDF</a>
           </div>
-          <div class="thread-lens" aria-labelledby="fio-titulo">
-            <p id="fio-titulo">Siga um fio da Trama</p>
-            <div class="thread-controls" role="group" aria-label="Percursos pelos projetos" hidden>
-              <button type="button" data-thread="construir" aria-pressed="true">Construir</button>
-              <button type="button" data-thread="automatizar" aria-pressed="false">Automatizar</button>
-              <button type="button" data-thread="criar" aria-pressed="false">Criar</button>
-            </div>
-            <p id="fio-detalhe" aria-live="polite">Do requisito ao código: veja como a plataforma Palco conecta interface, backend e banco.</p>
-            <a id="fio-destino" href="#palco">Seguir para o Palco</a>
-          </div>
         </div>
         <figure class="scene">
           <div class="scene-viewport">
             <canvas id="trama-3d" aria-hidden="true"></canvas>
             <div class="scene-fallback" aria-hidden="true"></div>
+            <div class="thread-controls" role="group" aria-label="Fios da Trama" hidden>
+              <button type="button" data-thread="construir" aria-pressed="true" aria-label="Construir, fio para o Palco">Construir</button>
+              <button type="button" data-thread="automatizar" aria-pressed="false" aria-label="Automatizar, fio para o PAI">Automatizar</button>
+              <button type="button" data-thread="criar" aria-pressed="false" aria-label="Criar, fio para a LightNovel">Criar</button>
+            </div>
           </div>
-          <figcaption class="scene-controls" hidden>
-            <span class="scene-hint">Arraste para girar</span>
-            <div class="scene-buttons" role="group" aria-label="Girar a escultura em 3D">
-              <button type="button" data-turn="-1" aria-label="Girar à esquerda"><span class="chevron left" aria-hidden="true"></span></button>
-              <button type="button" data-turn="1" aria-label="Girar à direita"><span class="chevron" aria-hidden="true"></span></button>
-              <button type="button" data-turn="reset" aria-label="Restaurar posição inicial"><span class="reset-icon" aria-hidden="true">↺</span></button>
+          <figcaption class="trama-caption">
+            <div class="scene-controls" hidden>
+              <span class="scene-hint">Puxe um fio ou gire a escultura</span>
+              <div class="scene-buttons" role="group" aria-label="Girar a escultura em 3D">
+                <button type="button" data-turn="-1" aria-label="Girar à esquerda"><span class="chevron left" aria-hidden="true"></span></button>
+                <button type="button" data-turn="1" aria-label="Girar à direita"><span class="chevron" aria-hidden="true"></span></button>
+                <button type="button" data-turn="reset" aria-label="Restaurar posição inicial"><span class="reset-icon" aria-hidden="true">↺</span></button>
+              </div>
+            </div>
+            <div class="thread-lens" aria-labelledby="fio-titulo">
+              <p id="fio-titulo">Siga um fio da Trama</p>
+              <p id="fio-detalhe" aria-live="polite">Do requisito ao código: veja como o Palco conecta interface, backend e banco.</p>
+              <a id="fio-destino" href="#palco">Seguir para o Palco</a>
             </div>
           </figcaption>
         </figure>

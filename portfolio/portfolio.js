@@ -51,13 +51,19 @@
     apply();
   }
 
-  function selectFromHash() {
+  function sendProject(choice, source) {
+    const project = document.getElementById(choice.dataset.project);
+    document.dispatchEvent(new CustomEvent("portfolio:projeto", { detail: { project, source } }));
+  }
+
+  function selectFromHash(activate = false) {
     const id = window.location.hash.slice(1);
     const choice = choices.find((button) => button.dataset.project === id);
     if (!choice) return false;
     search.value = "";
     if (!matches(choice)) filter = "Todos";
     apply(choice, false);
+    if (activate) sendProject(choice);
     return true;
   }
 
@@ -94,6 +100,7 @@
     select(choice);
     status.textContent = "Exibindo " + choice.querySelector("span").textContent + ".";
     if (window.location.protocol !== "file:") history.replaceState(null, "", "#" + choice.dataset.project);
+    sendProject(choice, choice);
   });
 
   explorer.addEventListener("click", async (event) => {
@@ -113,7 +120,12 @@
   });
 
   if (!selectFromHash()) apply(null, false);
-  window.addEventListener("hashchange", selectFromHash);
+  window.addEventListener("hashchange", () => selectFromHash(true));
+  document.querySelector("#fio-destino").addEventListener("click", event => {
+    if (event.currentTarget.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+      selectFromHash(true);
+    }
+  });
   explorer.classList.add("is-enhanced");
   indexColumn.hidden = false;
   searchGroup.hidden = false;
