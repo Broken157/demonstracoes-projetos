@@ -1,21 +1,131 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tênis · Demonstrações</title>
-<meta name="description" content="Pratique a pontuação de um game, incluindo empate em 40 e vantagem.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Tênis</span></nav>
-<section class="intro"><h1>Tênis</h1><p>Pratique a pontuação de um game, incluindo empate em 40 e vantagem.</p></section>
-<div class="workbench" data-demo="tenis"><section class="panel"><h2>Jogue um game</h2><p>Registre o vencedor de cada ponto. Em 40–40, um jogador precisa abrir dois pontos de vantagem para ganhar.</p><div class="choices" id="tennis-actions"><button data-player="0">Ponto de A</button><button data-player="1">Ponto de B</button><button id="tennis-reset" class="secondary">Reiniciar</button></div></section><section class="panel result"><h2>Placar</h2><dl id="score"></dl><p id="tennis-status" role="status">Game em andamento.</p></section></div>
-<footer><span>JavaScript · Estado de jogo</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/xadrez-tenis/tenis">Código e documentação ↗</a></footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Registre uma partida de tênis completa com sets, ordem de saque, tie-break e estatísticas."
+    />
+    <title>Placar de Tênis · Súmula da partida</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="quadra.css" />
+    <script type="module" src="quadra.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o placar</a>
+    <header class="bar">
+      <div class="shell brand">
+        <a href="./"
+          ><span class="ball" aria-hidden="true"></span>Placar de Tênis</a
+        ><a class="back" href="../">Projetos ↗</a>
+      </div>
+    </header>
+    <main class="shell layout" id="conteudo">
+      <section class="court" aria-labelledby="match-title">
+        <div class="headline">
+          <div>
+            <h1 id="match-title">Partida de tênis</h1>
+            <p id="match-message" role="status">Pronta para começar</p>
+          </div>
+          <p class="clock" id="timer" aria-label="Duração da partida">00:00</p>
+        </div>
+        <div class="scorecard">
+          <table>
+            <caption class="visually-hidden">
+              Placar atual da partida
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Jogador</th>
+                <th scope="col">Sets</th>
+                <th scope="col">Games</th>
+                <th scope="col">Pontos</th>
+              </tr>
+            </thead>
+            <tbody id="score"></tbody>
+          </table>
+          <div id="set-history" class="set-history"></div>
+        </div>
+        <div class="score-actions">
+          <button id="point-a" type="button" class="point">Ponto de A</button
+          ><button id="point-b" type="button" class="point">Ponto de B</button
+          ><button id="undo" type="button" class="outline">↶ Desfazer</button>
+        </div>
+        <div class="secondary-actions">
+          <button id="ace" type="button">Ace do sacador</button
+          ><button id="fault" type="button">Dupla falta</button
+          ><button id="export" type="button">Exportar súmula</button>
+        </div>
+        <details id="setup" open>
+          <summary>Configurações da partida</summary>
+          <form id="settings">
+            <label
+              >Jogador A<input
+                name="first"
+                maxlength="30"
+                placeholder="Jogador A" /></label
+            ><label
+              >Jogador B<input
+                name="second"
+                maxlength="30"
+                placeholder="Jogador B"
+            /></label>
+            <label
+              >Formato<select name="best">
+                <option value="3">Melhor de 3 sets</option>
+                <option value="5">Melhor de 5 sets</option>
+              </select></label
+            >
+            <label
+              >Saque inicial<select name="serve">
+                <option value="0">Jogador A</option>
+                <option value="1">Jogador B</option>
+              </select></label
+            >
+            <label
+              >Tie-break no último set<select name="finalTie">
+                <option value="7">7 pontos</option>
+                <option value="10">10 pontos</option>
+              </select></label
+            ><button>Iniciar nova partida</button>
+          </form>
+          <p class="rules">
+            Games com vantagem. Em 6–6, o tie-break decide o set com dois pontos
+            de diferença.
+          </p>
+        </details>
+      </section>
+      <aside aria-label="Acompanhamento" class="panel">
+        <h2>Resumo da partida</h2>
+        <dl id="summary" class="summary"></dl>
+        <div class="stats">
+          <h2>Estatísticas</h2>
+          <table>
+            <caption class="visually-hidden">
+              Pontos e rendimento no saque
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Indicador</th>
+                <th scope="col">A</th>
+                <th scope="col">B</th>
+              </tr>
+            </thead>
+            <tbody id="stats"></tbody>
+          </table>
+        </div>
+        <h2>Histórico de pontos</h2>
+        <ol id="points" class="feed"></ol>
+      </aside>
+      <footer>
+        <span>Registro de simples salvo neste navegador.</span
+        ><a
+          href="https://www.world.tennis/en/about-us/governance/rules-and-regulations/?type=rules"
+          >Regras oficiais ↗</a
+        >
+      </footer>
+    </main>
+  </body>
 </html>

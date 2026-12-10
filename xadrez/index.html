@@ -1,21 +1,127 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xadrez · Demonstrações</title>
-<meta name="description" content="Explore os movimentos das peças e veja como encontrar as regras por teclado.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Xadrez</span></nav>
-<section class="intro"><h1>Xadrez</h1><p>Explore os movimentos das peças e veja como encontrar as regras por teclado.</p></section>
-<div class="workbench" data-demo="xadrez"><section class="panel"><h2>Guia de movimentos</h2><p>Use Tab para navegar até as peças e Enter ou Espaço para abrir a descrição. O guia adapta a leitura a telas estreitas.</p><p><a class="button" href="app/index.html">Abrir o guia</a></p></section><section class="panel result"><h2>Desafio rápido</h2><p>Qual peça pode saltar sobre outras peças?</p><div class="choices" id="chess"><button data-piece="Torre">Torre</button><button data-piece="Cavalo">Cavalo</button><button data-piece="Bispo">Bispo</button></div><p id="chess-answer" role="status"></p></section></div>
-<footer><span>HTML · CSS · Acessibilidade</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/xadrez-tenis/xadrez">Código e documentação ↗</a></footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Jogue xadrez local, explore desafios e reveja seus lances com um motor de regras."
+    />
+    <title>Mesa de Xadrez · Partida local</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="mesa.css" />
+    <script type="module" src="mesa.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o tabuleiro</a>
+    <header class="bar">
+      <a class="logo" href="./"
+        ><span aria-hidden="true">♞</span>Mesa de Xadrez</a
+      >
+      <nav aria-label="Modos">
+        <button type="button" id="gameMode" aria-pressed="true">
+          ▦ &nbsp; Partida</button
+        ><button type="button" id="puzzleMode" aria-pressed="false">
+          ☆ &nbsp; Desafios</button
+        ><a href="../">Projetos ↗</a>
+      </nav>
+    </header>
+    <main class="layout" id="conteudo">
+      <h1 class="visually-hidden">Mesa de Xadrez</h1>
+      <section class="board-side" aria-label="Tabuleiro">
+        <div class="board-wrap">
+          <div id="ranks" class="ranks" aria-hidden="true"></div>
+          <div
+            id="board"
+            class="board"
+            role="group"
+            aria-label="Tabuleiro de xadrez. Use as setas para navegar e Enter para jogar."
+          ></div>
+          <div id="files" class="files" aria-hidden="true"></div>
+        </div>
+        <p class="hint">
+          Toque na peça e na casa de destino. No teclado, use as setas e Enter.
+        </p>
+      </section>
+      <aside class="side">
+        <section class="control panel" aria-labelledby="state-title">
+          <h2 class="visually-hidden" id="state-title">Estado da mesa</h2>
+          <div id="puzzleControls" class="puzzle-controls" hidden>
+            <label>Desafio<select id="puzzles"></select></label>
+            <p id="puzzlePrompt"></p>
+          </div>
+          <div class="state" id="status-wrap">
+            <span aria-hidden="true" class="pawn">♟</span>
+            <p id="status" role="status">Brancas jogam</p>
+          </div>
+          <div class="actions">
+            <button id="undo" type="button">↶ Desfazer</button
+            ><button id="flip" type="button">⇄ Inverter</button
+            ><button id="reset" type="button" class="amber">
+              ＋ Nova partida
+            </button>
+          </div>
+          <button id="draw" type="button" hidden>Reivindicar empate</button>
+        </section>
+        <section class="history panel" aria-labelledby="history-title">
+          <div class="head">
+            <h2 id="history-title">Histórico de lances</h2>
+            <span id="move-count"></span>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Lance</th>
+                  <th scope="col">Brancas</th>
+                  <th scope="col">Pretas</th>
+                </tr>
+              </thead>
+              <tbody id="history"></tbody>
+            </table>
+          </div>
+          <div class="replay">
+            <button id="back" type="button" aria-label="Voltar um lance">
+              ←</button
+            ><button id="forward" type="button" aria-label="Avançar um lance">
+              →</button
+            ><button id="replay-end" type="button">Posição atual</button>
+          </div>
+          <div class="actions io">
+            <button id="import" type="button">Importar PGN</button
+            ><button id="export" type="button">Exportar PGN</button>
+          </div>
+        </section>
+        <footer>
+          <span>Partida local, para duas pessoas.</span
+          ><a href="app/index.html">Guia das peças</a
+          ><a href="https://github.com/jhlywa/chess.js">Motor chess.js ↗</a>
+        </footer>
+      </aside>
+    </main>
+    <dialog id="promotion" aria-labelledby="promotion-title">
+      <h2 id="promotion-title">Promover peão</h2>
+      <div id="pieces" class="actions"></div>
+      <button id="cancel-promotion" type="button">Cancelar</button>
+    </dialog>
+    <dialog id="pgnDialog" aria-labelledby="pgn-title">
+      <form id="pgnForm">
+        <h2 id="pgn-title">Importar partida</h2>
+        <label
+          >Cole o conteúdo PGN<textarea
+            id="pgn"
+            required
+            rows="6"
+            maxlength="30000"
+          ></textarea>
+        </label>
+        <p role="status" id="pgnError"></p>
+        <div class="actions">
+          <button id="close-pgn" type="button">Cancelar</button
+          ><button class="amber">Importar partida</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
 </html>

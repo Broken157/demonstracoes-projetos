@@ -1,21 +1,103 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Academia em Swift · Demonstrações</title>
-<meta name="description" content="Experimente inscrição, duplicidade, lotação e cancelamento em uma aula fictícia.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Academia em Swift</span></nav>
-<section class="intro"><h1>Academia em Swift</h1><p>Experimente inscrição, duplicidade, lotação e cancelamento em uma aula fictícia.</p></section>
-<div class="workbench" data-demo="swift"><section class="panel"><h2>Inscrição na turma</h2><label>Aluna<select id="student"><option>Lia</option><option>Iara</option><option>Nara</option></select></label><div class="choices"><button id="enroll">Inscrever</button><button class="secondary" id="unenroll">Cancelar inscrição</button></div></section><section class="panel result"><h2>Vagas da turma</h2><p class="display" id="spots"></p><ul id="class-list"></ul><p id="swift-status" role="status">Capacidade de duas vagas nesta visualização.</p></section></div>
-<footer><span>Swift · POO</span><a href="https://github.com/Broken157/Projeto-POO-swift">Código e documentação ↗</a></footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Agenda semanal da Academia Swift com reserva local e lista de espera."
+    />
+    <title>Academia Swift · Agenda de treinos</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="academia.css" />
+    <script type="module" src="academia.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para a agenda</a>
+    <div class="workspace">
+      <aside class="rail">
+        <a class="mark" href="./"
+          ><span aria-hidden="true">╱╱</span
+          ><span>Academia<strong>Swift</strong></span></a
+        >
+        <nav aria-label="Navegação">
+          <a class="active" href="#aulas"
+            ><span aria-hidden="true">▦</span> Agenda</a
+          ><a href="#reservas"
+            ><span aria-hidden="true">▤</span> Minhas reservas</a
+          >
+        </nav>
+        <a class="gallery" href="../">← Projetos</a>
+      </aside>
+      <main id="conteudo" class="layout">
+        <section class="hero">
+          <div>
+            <h1>Agenda de treinos</h1>
+            <p>Encontre uma aula e organize suas reservas da semana.</p>
+          </div>
+        </section>
+        <div class="desk">
+          <section id="aulas" aria-labelledby="agenda-title">
+            <h2 id="agenda-title" class="visually-hidden">Aulas da semana</h2>
+            <div class="week">
+              <button
+                type="button"
+                id="previous"
+                class="arrow"
+                aria-label="Semana anterior"
+              >
+                ←</button
+              ><strong id="week-label"></strong
+              ><button
+                type="button"
+                id="next"
+                class="arrow"
+                aria-label="Próxima semana"
+              >
+                →
+              </button>
+            </div>
+            <div class="filter">
+              <div
+                id="days"
+                class="days"
+                role="group"
+                aria-label="Dias da semana"
+              ></div>
+              <label
+                ><span class="visually-hidden">Modalidade</span
+                ><select id="category">
+                  <option value="all">Todas as modalidades</option>
+                  <option>Mobilidade</option>
+                  <option>Força</option>
+                  <option>Cardio</option>
+                </select></label
+              >
+            </div>
+            <div id="classes" class="classes"></div>
+          </section>
+          <section
+            id="reservas"
+            class="reservations"
+            aria-labelledby="reservations-title"
+          >
+            <h2 id="reservations-title">Minhas reservas</h2>
+            <label class="profile"
+              >Perfil de exemplo<select id="profile"></select
+            ></label>
+            <p class="support">Reservas e fila de espera deste perfil.</p>
+            <div id="my-bookings" class="booking-list"></div>
+          </section>
+        </div>
+        <p id="status" role="status" class="toast"></p>
+        <footer>
+          <span>Agenda local com perfis fictícios.</span
+          ><a href="https://github.com/Broken157/Projeto-POO-swift"
+            >Código e testes em Swift ↗</a
+          >
+        </footer>
+      </main>
+    </div>
+  </body>
 </html>

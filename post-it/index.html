@@ -1,21 +1,108 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Post-it · Demonstrações</title>
-<meta name="description" content="Organize notas, recarregue a página e observe a persistência local.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Post-it</span></nav>
-<section class="intro"><h1>Post-it</h1><p>Organize notas, recarregue a página e observe a persistência local.</p></section>
-<div class="workbench" data-demo="post-it"><section class="panel"><h2>Quadro de notas</h2><p>Crie uma nota, edite o texto, minimize e restaure pelo rodapé. Recarregue a página para revisar o estado salvo.</p><p><a class="button" href="app/index.html">Abrir o quadro</a></p></section><section class="panel result"><h2>Prévia da interface</h2><figure><img src="quadro.png" alt="Post-it com duas notas em cores diferentes"></figure><p class="caption">O quadro usa o armazenamento local do navegador.</p></section></div>
-<footer><span>HTML · CSS · JavaScript</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/postit">Código e documentação ↗</a></footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Um mural de notas com busca, colunas, etiquetas e backup local."
+    />
+    <title>Mural de Notas · Post-it</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="mural.css" />
+    <script type="module" src="mural.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o mural</a>
+    <div class="workspace">
+      <aside class="rail">
+        <a href="./" class="logo"
+          ><span aria-hidden="true"></span><b>Mural de<br />Notas</b></a
+        ><a class="mural-link" href="#conteudo">▤ &nbsp; Minhas notas</a>
+        <section class="backup" aria-label="Armazenamento">
+          <h2>Backup</h2>
+          <button id="export" type="button">⇩ &nbsp; Fazer backup</button
+          ><label for="import" class="import-label"
+            >↥ &nbsp; Restaurar backup</label
+          ><input
+            type="file"
+            id="import"
+            accept=".json,application/json"
+            class="visually-hidden"
+          />
+          <p>As notas ficam neste navegador.</p>
+        </section>
+        <a class="projects" href="../">← Projetos</a>
+      </aside>
+      <main id="conteudo">
+        <header class="toolbar">
+          <div>
+            <h1>Meu mural</h1>
+            <p id="count" class="count"></p>
+          </div>
+          <div class="tools">
+            <label class="search"
+              ><span aria-hidden="true">⌕</span
+              ><span class="visually-hidden">Buscar notas</span
+              ><input
+                id="search"
+                placeholder="Buscar notas"
+                type="search" /></label
+            ><button class="primary" id="new" type="button">
+              ＋ Nova nota
+            </button>
+          </div>
+        </header>
+        <div id="board" class="board"></div>
+        <div class="status-bar">
+          <p id="status" role="status"></p>
+          <button id="undo" hidden type="button">Desfazer exclusão</button>
+        </div>
+      </main>
+    </div>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="editor-form">
+        <div class="dialog-head">
+          <h2 id="editor-title">Nova nota</h2>
+          <button id="close" type="button" aria-label="Fechar editor">×</button>
+        </div>
+        <label
+          >Título<input
+            name="title"
+            required
+            maxlength="80"
+            autocomplete="off" /></label
+        ><label
+          >Texto<textarea name="body" rows="5" maxlength="2000"></textarea>
+        </label>
+        <div class="edit-grid">
+          <label
+            >Coluna<select name="lane">
+              <option value="todo">A fazer</option>
+              <option value="doing">Em andamento</option>
+              <option value="done">Concluídas</option>
+            </select></label
+          ><label
+            >Etiqueta<input
+              name="tag"
+              maxlength="30"
+              placeholder="Projeto" /></label
+          ><label>Data limite<input name="due" type="date" /></label
+          ><label
+            >Cor<select name="color">
+              <option value="lilac">Lilás</option>
+              <option value="yellow">Amarelo</option>
+              <option value="mint">Verde</option>
+              <option value="peach">Pêssego</option>
+            </select></label
+          >
+        </div>
+        <div class="dialog-actions">
+          <button id="delete" class="danger" type="button">Excluir nota</button
+          ><button class="primary" type="submit">Salvar nota</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
 </html>

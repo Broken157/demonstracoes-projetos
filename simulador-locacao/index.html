@@ -1,21 +1,129 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador de locação · Demonstrações</title>
-<meta name="description" content="Calcule o valor de um evento e veja como a faixa de desconto muda o orçamento.">
-<link rel="stylesheet" href="../site.css">
-<script src="../dados.js" defer></script><script src="../site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header><div class="wrap top"><a class="brand" href="../">Demonstrações</a><a class="git" href="https://github.com/Broken157">GitHub ↗</a></div></header>
-<main class="wrap" id="conteudo">
-<nav class="crumb" aria-label="Caminho"><a href="../">Demonstrações</a><span aria-hidden="true">›</span><span aria-current="page">Simulador de locação</span></nav>
-<section class="intro"><h1>Simulador de locação</h1><p>Calcule o valor de um evento e veja como a faixa de desconto muda o orçamento.</p></section>
-<div class="workbench" data-demo="simulador-locacao"><section class="panel"><h2>Dados da locação</h2><form id="quote"><label>Convidados<input name="convidados" type="number" min="1" max="10000" value="80" required></label><label>Horas<input name="horas" type="number" min="1" max="168" value="4" required></label><label>Valor por hora, em reais<input name="valor" inputmode="decimal" value="450,00" required></label><button>Calcular</button></form></section><section class="panel result"><h2>Orçamento</h2><p class="display" id="quote-total"></p><dl id="quote-details"></dl><p class="caption">As faixas reproduzem as regras da aplicação Java. O total inclui o desconto arredondado em centavos.</p></section></div>
-<footer><span>Java · Spring Boot</span><a href="https://github.com/Broken157/Projetos-Escolares/tree/main/LocacaoEvento-SpringBoot/LocacaoEvento">Código e documentação ↗</a></footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Escolha espaços e serviços, salve orçamentos de evento e compare alternativas."
+    />
+    <title>Estúdio de Eventos · Planejador de orçamento</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../project-kit.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+    <header class="shell top">
+      <a class="brand" href="./"
+        ><span aria-hidden="true">❧</span> Estúdio de Eventos</a
+      >
+      <nav aria-label="Seções">
+        <a href="#orcamento" class="current">Orçamento</a
+        ><a href="#cenarios"
+          >Cenários <span class="badge" id="scenario-count">0</span></a
+        >
+      </nav>
+      <a class="back" href="../">Projetos ↗</a>
+    </header>
+    <main id="conteudo" class="shell">
+      <section class="intro" id="orcamento">
+        <h1>Planeje seu evento</h1>
+        <p>
+          Escolha o espaço e os serviços. Salve cenários para comparar antes de
+          reservar.
+        </p>
+      </section>
+      <div class="layout">
+        <form id="event-form" class="planner">
+          <section class="paper">
+            <h2>
+              <span class="section-icon" aria-hidden="true">▦</span> Dados do
+              evento
+            </h2>
+            <div class="fields">
+              <label
+                >Nome do evento<input
+                  name="name"
+                  maxlength="80"
+                  placeholder="Encontro criativo"
+              /></label>
+              <label
+                >Número de convidados<input
+                  name="guests"
+                  type="number"
+                  min="1"
+                  max="10000"
+                  inputmode="numeric"
+                  required
+              /></label>
+              <label
+                >Duração em horas<input
+                  name="hours"
+                  type="number"
+                  min="1"
+                  max="168"
+                  inputmode="numeric"
+                  required
+              /></label>
+            </div>
+          </section>
+          <fieldset class="paper">
+            <legend class="visually-hidden">Espaço do evento</legend>
+            <h2>
+              <span class="section-icon" aria-hidden="true">⌖</span> Escolha o
+              espaço
+            </h2>
+            <div class="venues" id="venues"></div>
+            <p class="notice" id="capacity" hidden></p>
+          </fieldset>
+          <fieldset class="paper">
+            <legend class="visually-hidden">Serviços adicionais</legend>
+            <h2>
+              <span class="section-icon" aria-hidden="true">＋</span> Serviços
+              adicionais
+            </h2>
+            <div id="extras"></div>
+          </fieldset>
+        </form>
+        <aside class="estimate" aria-labelledby="estimativa">
+          <div class="receipt">
+            <h2 id="estimativa">Valor estimado</h2>
+            <p id="event-size" class="subtle"></p>
+            <p class="big" id="quote-total" aria-live="polite"></p>
+            <dl id="detail"></dl>
+            <button type="button" id="save" class="solid">
+              Salvar cenário
+            </button>
+          </div>
+          <div class="export">
+            <button type="button" id="print">Imprimir orçamento</button
+            ><button type="button" id="export">Exportar CSV</button>
+          </div>
+          <p class="subtle footnote">
+            Catálogo ilustrativo. O desconto se aplica ao aluguel do espaço.
+          </p>
+        </aside>
+      </div>
+      <p id="feedback" role="status" class="feedback"></p>
+      <section id="cenarios" class="scenarios" aria-labelledby="saved-title">
+        <div class="scenarios-head">
+          <div>
+            <h2 id="saved-title">Cenários salvos</h2>
+            <p>Selecione dois cenários para comparar o custo lado a lado.</p>
+          </div>
+        </div>
+        <div id="saved"></div>
+        <div id="comparison" hidden></div>
+      </section>
+      <footer>
+        <span>Planejador de eventos</span
+        ><a
+          href="https://github.com/Broken157/Projetos-Escolares/tree/main/LocacaoEvento-SpringBoot/LocacaoEvento"
+          >API e regras de cálculo ↗</a
+        >
+      </footer>
+    </main>
+  </body>
 </html>
