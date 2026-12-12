@@ -146,45 +146,100 @@
 .vale-cena {
   width: 100%;
   min-width: 0;
-  min-height: 16rem;
-  aspect-ratio: 2.85;
+  min-height: 18rem;
+  aspect-ratio: 2.12;
   overflow: hidden;
   isolation: isolate;
   position: relative;
-  border: 1px solid #5e4a53;
-  border-radius: .48rem;
-  background: radial-gradient(ellipse at 50% 18%, #4c27303f, transparent 70%), #12141c;
+  border: 1px solid #76606a;
+  border-radius: .55rem;
+  background:
+    radial-gradient(ellipse at 51% 69%, #09080b27 0%, #17121b3c 28%, #11121bd5 96%),
+    linear-gradient(180deg, #17151f0b, #0d0d16aa 89%),
+    url('vale-da-trama.webp') center 48% / cover no-repeat, #13141e;
 }
-.vale-cena canvas { position: absolute; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.vale-cena[data-view="detalhe"] { border-color: #b08065; }
+.vale-cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .vale-cena canvas:active { cursor: grabbing; }
+.vale-vista {
+  position: absolute;
+  z-index: 1;
+  top: .55rem;
+  left: .62rem;
+  padding: .22rem .52rem;
+  border-radius: .3rem;
+  background: #1b1521de;
+  color: #f5ceb3;
+  font: .75rem/1.3 var(--mono);
+  pointer-events: none;
+}
+.vale-cena-nota {
+  position: absolute;
+  z-index: 1;
+  left: .6rem;
+  bottom: .6rem;
+  max-width: calc(100% - 1.2rem);
+  margin: 0;
+  padding: .4rem .55rem;
+  border-left: 2px solid #eda875;
+  border-radius: 0 .3rem .3rem 0;
+  background: #1e1824e8;
+  color: #f8dfcb;
+  font-size: .88rem;
+  pointer-events: none;
+}
 .vale-ponto {
   position: absolute;
-  left: var(--map-x);
-  top: var(--map-y);
+  z-index: 2;
+  left: var(--map-x, 50%);
+  top: var(--map-y, 50%);
   translate: -50% -50%;
-  min-height: 2.7rem;
-  border: 1px solid #aa7258;
-  border-radius: .45rem;
-  background: #221c27;
-  color: #ffdfc5;
-  font-weight: 700;
-  padding: .36rem .48rem;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  min-height: 2.75rem;
+  padding: .35rem .58rem;
+  border: 1px solid #c8906f;
+  border-radius: .43rem;
+  background: #271e2ae8;
+  color: #fff0de;
+  font: 680 .88rem/1.25 var(--sans);
+  box-shadow: 0 .35rem .95rem #120d17b0;
   cursor: pointer;
+  touch-action: manipulation;
 }
+.vale-ponto-detalhe { border-color: #e6af83; color: #ffe1bd; }
 .vale-ponto:is([aria-pressed="true"], :hover, :focus-visible) {
-  z-index: 1;
-  border-color: #ffc197;
-  box-shadow: 0 0 .85rem #ff996363;
+  z-index: 3;
+  border-color: #ffd0aa;
+  box-shadow: 0 0 .9rem #ff99636c;
   background: #432b32;
 }
-.vale-lista { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.vale-lista { display: flex; min-height: 8rem; aspect-ratio: auto; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
+.vale-lista canvas { display: none; }
 .vale-lista .vale-ponto { position: relative; translate: none; }
-.vale-controles { display: flex; flex-wrap: wrap; gap: .46rem; }
+.vale-controles, .vale-destinos { display: flex; flex-wrap: wrap; gap: .46rem; }
+.vale-controles .vale-voltar { color: #ffe2c5; border-color: #d98f66; }
+.vale-destino {
+  min-height: 2.75rem;
+  padding: .38rem .65rem;
+  border: 1px solid #775758;
+  border-radius: .38rem;
+  background: #25202b;
+  color: #f4dfd3;
+  font: 680 .89rem/1.25 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.vale-destino:is(:hover, [aria-pressed="true"]) {
+  color: #ffd1af;
+  border-color: #eea37b;
+  background: #39272b;
+}
 .vale-detalhe { display: grid; gap: .39rem; padding: .6rem .75rem; border-left: 2px solid #dfa480; background: #201a22; }
 .vale-detalhe strong { color: #ffd0ac; }
 .vale-detalhe .vale-link { color: #ffbc94; font-weight: 670; width: fit-content; }
 @media (max-width: 640px) {
   .challenge-grid { grid-template-columns: minmax(0, 1fr); }
-  .vale-cena { aspect-ratio: auto; min-height: 15rem; }
+  .vale-cena { aspect-ratio: auto; min-height: 17.2rem; }
   .vale-ponto { font-size: .79rem; }
 }

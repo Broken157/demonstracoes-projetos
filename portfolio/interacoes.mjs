@@ -113,7 +113,7 @@ function palco(root, status) {
     if (!design.open || design.hasAttribute('data-mounted')) return;
     design.setAttribute('data-mounted', '');
     try {
-      const { compareDesign } = await import('./explorar.mjs?v=experiencias');
+      const { compareDesign } = await import('./explorar.mjs?v=vale-camera');
       compareDesign(design);
     } catch {
       design.append(element('p', 'A comparação está indisponível nesta visita.'));
