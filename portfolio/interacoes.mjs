@@ -425,46 +425,6 @@ function mural(root, status) {
   move(0);
 }
 
-async function continuity(root, status) {
-  status.textContent = 'Carregando a cena fictícia…';
-  root.append(status);
-  const [{ fatos }, { cenas }] = await Promise.all([
-    loadJSON('../lightnovel/canon.json'), loadJSON('../lightnovel/cenas-rascunho.json')
-  ]);
-  const scene = cenas.find(candidate => candidate.id === 'C02');
-  const fact = fatos.find(candidate => candidate.id === scene.fato);
-  const fragments = [...new Set([scene.momento, fact.momento])];
-  const excerpt = element('blockquote', scene.trecho, 'mini-excerpt');
-  const clue = element('p', '');
-  clue.append(element('span', 'Registro de continuidade · ' + fact.acontecimento + ' · '),
-    element('strong', fact.momento));
-  root.prepend(excerpt, clue, choices(fragments, index => {
-    const chosen = fragments[index];
-    status.textContent = chosen === fact.momento
-      ? 'Continuidade conferida. O horário coincide com o registro.'
-      : 'Divergência. A cena ficou uma hora adiantada em relação ao registro.';
-  }, -1));
-  status.textContent = 'Qual horário deve entrar na revisão?';
-}
-
-async function novel(root, status) {
-  const { lantern } = await import('./lanterna.mjs');
-  lantern(root, status);
-  const workshop = element('details', '', 'lanterna-oficina');
-  const excerpt = element('div', '', 'lanterna-oficina-conteudo');
-  workshop.append(element('summary', 'Experimentar a oficina de continuidade'), excerpt);
-  root.append(workshop);
-  workshop.addEventListener('toggle', async () => {
-    if (!workshop.open || excerpt.firstChild) return;
-    const message = statusLine();
-    try {
-      await continuity(excerpt, message);
-    } catch {
-      message.textContent = 'A amostra está indisponível. Use o link da demonstração na ficha.';
-    }
-  });
-}
-
 const game = name => async (root, status) => {
   const module = await import('./jogos-na-ficha.mjs');
   module[name](root, status);
@@ -481,8 +441,7 @@ const interactions = {
   'calculadora-java': ['Calculadora de inteiros', game('calculator')],
   'post-it': ['Mova a nota pelo mural', mural],
   xadrez: ['Desafio · mate em um', game('chess')],
-  tenis: ['Ponto decisivo · 40–40', game('tennis')],
-  lightnovel: ['Lanterna da LightNovel', novel]
+  tenis: ['Ponto decisivo · 40–40', game('tennis')]
 };
 
 async function mount(project) {

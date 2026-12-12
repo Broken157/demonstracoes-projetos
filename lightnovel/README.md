@@ -1,4 +1,8 @@
-# Verificação de continuidade de uma história fictícia
+# LightNovel · experiência pública em preparação
+
+A página pública permanece em preparação até haver material suficiente e seguro para compartilhar. Esta pasta contém um verificador técnico e dados fictícios, sem capítulos ou trechos do manuscrito autoral. O hub privado não é vinculado aqui.
+
+## Verificador demonstrativo com dados fictícios
 
 A amostra usa uma história independente sobre uma estação meteorológica flutuante. A organização segue um fluxo simples: registrar o fato aprovado, indicar a fonte em cada cena e revisar divergências antes de alterar o cânone.
 

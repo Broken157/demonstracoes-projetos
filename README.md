@@ -1,5 +1,7 @@
 # Projetos interativos
 
+[Portfólio profissional de Diogo Mascarenhas](https://broken157.github.io/demonstracoes-projetos/portfolio/).
+
 Coleção de visualizações de Diogo Mascarenhas. Cada projeto tem um endereço próprio e uma imagem PNG de 1440 × 900 para reutilizar no portfólio. A hospedagem usa arquivos estáticos no GitHub Pages.
 
 | Projeto | Página | Imagem | Código |
