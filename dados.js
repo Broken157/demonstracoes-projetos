@@ -3,23 +3,23 @@ window.demoData = {
     "meses": [
       {
         "mes": "2026-04",
-        "compras": "3",
-        "faturamento": "97.10",
-        "ticket": "32.37",
+        "compras": "2",
+        "faturamento": "81.00",
+        "ticket": "40.50",
         "divergencias": "1"
       },
       {
         "mes": "2026-05",
         "compras": "2",
-        "faturamento": "97.20",
-        "ticket": "48.60",
+        "faturamento": "62.50",
+        "ticket": "31.25",
         "divergencias": "0"
       },
       {
         "mes": "2026-06",
         "compras": "2",
-        "faturamento": "83.50",
-        "ticket": "41.75",
+        "faturamento": "70.00",
+        "ticket": "35.00",
         "divergencias": "0"
       }
     ],
@@ -28,57 +28,50 @@ window.demoData = {
         "mes": "2026-04",
         "categoria": "Mercearia",
         "compras": "2",
-        "unidades": "5",
-        "total": "57.70"
+        "unidades": "3",
+        "total": "49.50"
       },
       {
         "mes": "2026-04",
         "categoria": "Bebidas",
-        "compras": "2",
+        "compras": "1",
+        "unidades": "2",
+        "total": "23.00"
+      },
+      {
+        "mes": "2026-04",
+        "categoria": "Padaria",
+        "compras": "1",
+        "unidades": "3",
+        "total": "9.00"
+      },
+      {
+        "mes": "2026-05",
+        "categoria": "Mercearia",
+        "compras": "1",
+        "unidades": "2",
+        "total": "22.00"
+      },
+      {
+        "mes": "2026-05",
+        "categoria": "Limpeza",
+        "compras": "1",
+        "unidades": "3",
+        "total": "40.50"
+      },
+      {
+        "mes": "2026-06",
+        "categoria": "Bebidas",
+        "compras": "1",
         "unidades": "4",
-        "total": "39.60"
-      },
-      {
-        "mes": "2026-05",
-        "categoria": "Mercearia",
-        "compras": "2",
-        "unidades": "5",
-        "total": "47.50"
-      },
-      {
-        "mes": "2026-05",
-        "categoria": "Limpeza",
-        "compras": "1",
-        "unidades": "2",
-        "total": "30.20"
-      },
-      {
-        "mes": "2026-05",
-        "categoria": "Bebidas",
-        "compras": "1",
-        "unidades": "1",
-        "total": "19.50"
-      },
-      {
-        "mes": "2026-06",
-        "categoria": "Limpeza",
-        "compras": "1",
-        "unidades": "2",
-        "total": "37.60"
-      },
-      {
-        "mes": "2026-06",
-        "categoria": "Bebidas",
-        "compras": "1",
-        "unidades": "1",
-        "total": "24.90"
+        "total": "52.00"
       },
       {
         "mes": "2026-06",
         "categoria": "Mercearia",
         "compras": "1",
         "unidades": "2",
-        "total": "21.00"
+        "total": "18.00"
       }
     ]
   },

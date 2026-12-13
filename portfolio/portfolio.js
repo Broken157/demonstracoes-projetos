@@ -99,21 +99,30 @@
     if (!project) return;
     const focus = () => {
       const interaction = project.querySelector(".project-mini");
-      if (project.hidden || !interaction) return;
-      const workshop = challenge && interaction.querySelector(".lanterna-oficina");
+      if (project.hidden) return;
+      const workshop = challenge && interaction?.querySelector(".lanterna-oficina");
       if (workshop) workshop.open = true;
-      const target = workshop ? workshop.querySelector("summary") : interaction.querySelector("h4");
+      const target = workshop ? workshop.querySelector("summary") : interaction?.querySelector("h4") ?? project.querySelector("h3");
+      if (!target) return;
       if (!workshop) target.tabIndex = -1;
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "start" });
+      target.scrollIntoView({ block: "start", behavior: "smooth" });
     };
-    if (project.querySelector(".project-mini[data-ready]")) focus();
+    if (!project.querySelector(".project-mini") || project.querySelector(".project-mini[data-ready]")) focus();
     else project.addEventListener("portfolio:interacao-pronta", focus, { once: true });
   }
 
   skillStrip.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
+    if (button.hasAttribute("data-skill-clear")) {
+      const selectedSkill = skillButtons.find(item => item.dataset.skill === skill);
+      skill = "";
+      filter = "Todos";
+      apply(active);
+      selectedSkill?.focus();
+      return;
+    }
     if (button.hasAttribute("data-open-evidence")) {
       if (active) openInteraction(active.dataset.project);
       return;
@@ -156,11 +165,6 @@
     if (event.key === "Escape" && search.value) { event.preventDefault(); clearSearch(); }
   });
   clear.addEventListener("click", () => { clearSearch(); search.focus(); });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented || event.target.closest("input, textarea, select, [contenteditable]")) return;
-    event.preventDefault();
-    search.focus();
-  });
 
   index.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-project]");
