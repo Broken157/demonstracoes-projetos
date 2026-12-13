@@ -19,7 +19,7 @@ Os cinco sites rodam no navegador com dados salvos localmente. O catálogo de ev
 
 O Estúdio de Eventos usa regras de cálculo locais para funcionar no GitHub Pages. O [projeto Spring Boot](https://github.com/Broken157/Projetos-Escolares/tree/main/LocacaoEvento-SpringBoot/LocacaoEvento) oferece uma rota separada para executar o mesmo planejamento pela API.
 
-O Queizy exporta somente campos de pedidos e itens das cargas acadêmicas. A receita usa compras finalizadas. A comparação mensal aparece quando os dois meses estão presentes e a exportação respeita os filtros da tabela. O marcador de revisão é local e mantém a divergência original.
+O Queizy exporta somente campos dos pedidos e itens da base fictícia. A receita usa compras finalizadas. A comparação mensal aparece quando os dois meses estão presentes e a exportação respeita os filtros da tabela. O marcador de revisão é local e mantém a divergência original.
 
 No Umbrael web, bateria e armazenamento usam dados fictícios. Hora, cálculos e conversões rodam no navegador. A confirmação e o cancelamento atualizam apenas a simulação. O histórico fica em memória até recarregar ou limpar a sessão. A gravação existente é da beta 13.0.0-beta02 em um emulador Android 15.
 

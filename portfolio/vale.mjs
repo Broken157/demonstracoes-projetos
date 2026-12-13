@@ -21,7 +21,7 @@ const destinations = [
     id: 'lightnovel', name: 'Mirante dos Fios', project: 'LightNovel', x: 2.68, z: .95, yaw: .18,
     intro: 'No fim da trilha, uma lanterna ilumina a borda do mirante. Dali, ainda se vê a torre do outro lado.',
     spots: [
-      { name: 'Lanterna do mirante', x: .57, y: 1.45, z: .23, detail: 'A luz é pequena e quente. Ela marca a saída da trilha e aponta para a lanterna interativa da LightNovel.' },
+      { name: 'Lanterna do mirante', x: .57, y: 1.45, z: .23, detail: 'A luz é pequena e quente. Ela marca a saída da trilha e ilumina o caminho junto ao parapeito.' },
       { name: 'Fio no parapeito', x: -.91, y: .73, z: -.3, detail: 'Um filamento acompanha a pedra até o limite do mirante. Na vista geral, ele se junta ao traçado de cobre do Vale.' }
     ]
   }

@@ -9,7 +9,7 @@
   const threads = {
     construir: ["Do requisito ao código: veja como o Palco conecta interface, backend e banco.", "Seguir para o Palco", "#palco", 0],
     automatizar: ["Explore a rede de agentes do PAI e veja onde uma tarefa passa por ferramentas ou aprovação.", "Seguir para o PAI", "#pai", 1],
-    criar: ["Conheça a oficina de continuidade da novel que inspirou a Trama.", "Seguir para a LightNovel", "#lightnovel", 2]
+    criar: ["A LightNovel está em preparação. A experiência pública chega quando houver capítulos suficientes para compartilhar.", "Ver o status da LightNovel", "#lightnovel", 2]
   };
   let mode = 0, paused = motion.matches, width = 0, height = 0, frame = 0, last = 0, time = 0, scene = 0;
   let wave = null, destination = null;

@@ -17,10 +17,10 @@ Coleção de visualizações de Diogo Mascarenhas. Cada projeto tem um endereço
 | Mesa de Xadrez | [Abrir](https://broken157.github.io/demonstracoes-projetos/xadrez/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/xadrez.png) | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/xadrez) |
 | Placar de Tênis | [Abrir](https://broken157.github.io/demonstracoes-projetos/tenis/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/tenis.png) | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/tenis) |
 | Academia Swift | [Abrir](https://broken157.github.io/demonstracoes-projetos/swift/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/swift.png) | [Código](https://github.com/Broken157/Projeto-POO-swift) |
-| LightNovel | [Abrir](https://broken157.github.io/demonstracoes-projetos/lightnovel/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/lightnovel.png) | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/lightnovel) |
+| LightNovel | [Em breve](https://broken157.github.io/demonstracoes-projetos/portfolio/#lightnovel) | — | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/lightnovel) |
 | Artify | [Abrir](https://broken157.github.io/demonstracoes-projetos/artify/) | [PNG](https://broken157.github.io/demonstracoes-projetos/visualizacoes/artify.png) | [Código](https://github.com/Broken157/demonstracoes-projetos/tree/main/artify) |
 
-O Queizy permite conferir os itens e o total de cada pedido com dados da base acadêmica. O Umbrael oferece um painel de comandos e uma gravação da beta Android. O Estúdio de Eventos, a Academia Swift, o Mural de Notas, a Mesa de Xadrez e o Placar de Tênis funcionam diretamente no navegador. O estudo do Palco usa uma captura com dados fictícios.
+O Queizy permite conferir os itens e o total de cada pedido com registros fictícios criados para demonstração; eles não representam transações reais. O Umbrael oferece um painel de comandos e uma gravação da beta Android. O Estúdio de Eventos, a Academia Swift, o Mural de Notas, a Mesa de Xadrez e o Placar de Tênis funcionam diretamente no navegador. O estudo do Palco usa uma captura com dados fictícios.
 
 Para abrir a coleção localmente, execute `python -m http.server 8080 --bind 127.0.0.1` nesta pasta e acesse `http://localhost:8080/`.
 
