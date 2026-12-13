@@ -29,7 +29,7 @@ function init(orders) {
   let activeOrder;
   let visible = [];
   const views = {
-    overview: ['Visão de vendas', 'Receita, pedidos e conciliação de uma loja de exemplo.', 'Pedidos do período'],
+    overview: ['Visão de vendas', 'Receita, pedidos e conciliação de uma loja fictícia para demonstração.', 'Pedidos do período'],
     orders: ['Histórico de pedidos', 'Consulte compras finalizadas e em aberto.', 'Pedidos do período'],
     audit: ['Conciliação de pedidos', 'Compare o total registrado com a soma dos itens de cada compra.', 'Pedidos com diferença']
   };
